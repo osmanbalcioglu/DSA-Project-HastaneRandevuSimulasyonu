@@ -1,0 +1,60 @@
+@{
+    ViewData["Title"] = "Kadın Sağlığında Protein Alımının Önemi";
+    int okumaDakika = 3;
+}
+
+<div class="container py-4" style="max-width: 1140px;">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+        <a asp-controller="Home" asp-action="SaglikRehberi" class="btn btn-outline-secondary btn-sm">← Sağlık Rehberi'ne Dön</a>
+        <span class="badge bg-primary px-3 py-2">Sağlık Rehberi • Beslenme ve Kadın Sağlığı</span>
+    </div>
+
+    <div class="rounded-4 overflow-hidden shadow-sm mb-4">
+        <img src="/images/saglik-rehberi/kadin-protein.jpg" alt="" class="w-100 d-block" style="aspect-ratio: 16 / 9; object-fit: cover;" />
+    </div>
+
+    <article class="bg-white rounded-4 shadow-sm p-4 p-md-5">
+        <div class="d-flex align-items-center gap-2 text-muted small mb-2">
+            <img src="/images/kurumsal/saat.svg" alt="" width="18" height="18" />
+            <span>@okumaDakika dk okuma</span>
+        </div>
+        <h1 class="fw-bold h2 mb-3">Kadın Sağlığında Protein Alımının Önemi</h1>
+        <p class="lead text-secondary">Kas, kemik, bağışıklık ve tokluk için protein; kadınların yaşam dönemine göre değişen ihtiyacını dengeli beslenmeyle karşılamanın yolları.</p>
+        <hr class="my-4" />
+        <div class="rehber-metin">
+            <p>Protein, amino asitlerden oluşan ve vücudun yapı taşı olan bir besin öğesidir. Kaslar, kemikler, cilt, saç ve tırnaklar büyük ölçüde proteinden oluşur. Hormon ve enzim üretimi, bağışıklık hücrelerinin oluşumu, doku onarımı, kandaki hemoglobinin yapısı ve tokluk hissi için de proteine ihtiyaç vardır.</p>
+            <h3>Kadınlar için neden önemli?</h3>
+            <p>Kadınlarda kas kütlesi erkeklere göre daha düşüktür ve kemik erimesi riski daha yüksektir. Gebelik, emzirme ve menopoz gibi dönemlerde ihtiyaçlar belirgin biçimde değişir. Yeterli protein; kas kütlesini korur, kemik sağlığını destekler, kilo kontrolünü kolaylaştırır, saç, cilt ve tırnak sağlığını korur ve bağışıklığı güçlendirir.</p>
+            <h3>Yaşam dönemine göre ihtiyaç</h3>
+            <ul>
+                <li>Ergenlik ve genç yetişkinlik: Büyüme, kemik gelişimi ve adet kanamasıyla kaybedilen demirin yerine konması için dengeli protein.</li>
+                <li>Gebelik: Bebeğin büyümesi ve artan kan hacmi için ihtiyaç özellikle ikinci ve üçüncü dönemde artar.</li>
+                <li>Emzirme: Anne sütü için ihtiyaç, gebelik dönemi kadar yüksek kalır.</li>
+                <li>Menopoz: Kas ve kemik kaybı hızlanır; her öğünde protein bulundurulması önerilir.</li>
+                <li>İleri yaş: Kas kaybı (sarkopeni) riski artar.</li>
+                <li>Düzenli spor yapanlar: Kas onarımı için ihtiyaç, egzersizin türüne ve yoğunluğuna göre artar.</li>
+            </ul>
+            <h3>Eksiklik belirtileri</h3>
+            <p>Sık acıkma ve tatlı isteği, halsizlik ve kas güçsüzlüğü, saç dökülmesi ve incelme, tırnak kırılması, cilt kuruluğu, yaraların geç iyileşmesi, sık hastalanma ve ayak bileklerinde ödem görülebilir. Bu belirtiler farklı sağlık sorunlarına da işaret edebileceği için hekim değerlendirmesi önemlidir.</p>
+            <h3>En iyi protein kaynakları</h3>
+            <ul>
+                <li>Hayvansal: Yumurta, süt, yoğurt, kefir, peynir, tavuk, hindi, balık ve yağsız kırmızı et</li>
+                <li>Bitkisel: Mercimek, nohut, kuru fasulye, leblebi, soya ürünleri, kinoa ve tam tahıllar</li>
+                <li>Tohum ve kuruyemiş: Ceviz, badem, fındık, kabak çekirdeği, keten ve chia tohumu</li>
+            </ul>
+            <p>Vejetaryen ve veganlar, bitkisel kaynakları gün içinde çeşitlendirerek ihtiyaçlarını karşılayabilir. Örneğin bulgur ve mercimeği birlikte tüketmek iyi bir kombinasyondur.</p>
+            <h3>Pratik öneriler</h3>
+            <ul>
+                <li>Proteini gün içine yayın; her öğünde bir protein kaynağı bulundurun.</li>
+                <li>Kahvaltıda yumurta, peynir veya yoğurtla güne tok başlayın.</li>
+                <li>Ara öğünlerde yoğurt, kefir, leblebi veya bir avuç kuruyemiş tercih edin.</li>
+                <li>Kurubaklagilleri haftada 2–3 kez tüketin.</li>
+                <li>Haftada en az 2 kez balık yiyin.</li>
+                <li>Protein tozu gibi takviyeleri bilinçsizce kullanmayın; ihtiyacınızı diyetisyeninize danışın.</li>
+            </ul>
+            <h3>Sıkça sorulan sorular</h3>
+            <p>Günde ne kadar protein alınmalı? Sağlıklı yetişkin bir kadın için genel öneri, vücut ağırlığının her kilogramı için yaklaşık 0,8 gramdır. Gebelik, emzirme, ileri yaş ve spor gibi durumlarda ihtiyaç artar; miktarı diyetisyen belirler. Fazla protein zararlı mı? Sağlıklı kişilerde dengeli beslenme içinde genellikle güvenlidir; böbrek hastalığı olanlarda hekim sınırlandırabilir. Protein kilo vermeye yardımcı olur mu? Uzun süre tok tuttuğu ve kas kaybını azalttığı için kilo kontrolünde rol oynar; ancak toplam beslenme ve hareketle birlikte değerlendirilmelidir.</p>
+        </div>
+        <p class="small text-muted border-top pt-3 mt-4 mb-0">Bu içerik bilgilendirme amaçlıdır; tanı ve tedavi için mutlaka bir hekime başvurunuz.</p>
+    </article>
+</div>

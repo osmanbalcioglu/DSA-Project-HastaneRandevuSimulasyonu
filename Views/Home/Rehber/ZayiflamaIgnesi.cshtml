@@ -1,0 +1,54 @@
+@{
+    ViewData["Title"] = "Zayıflama İğnesi ve Beslenme";
+    int okumaDakika = 2;
+}
+
+<div class="container py-4" style="max-width: 1140px;">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+        <a asp-controller="Home" asp-action="SaglikRehberi" class="btn btn-outline-secondary btn-sm">← Sağlık Rehberi'ne Dön</a>
+        <span class="badge bg-primary px-3 py-2">Sağlık Rehberi • Beslenme ve Metabolizma</span>
+    </div>
+
+    <div class="rounded-4 overflow-hidden shadow-sm mb-4">
+        <img src="/images/saglik-rehberi/zayiflama-igne.jpg" alt="" class="w-100 d-block" style="aspect-ratio: 16 / 9; object-fit: cover;" />
+    </div>
+
+    <article class="bg-white rounded-4 shadow-sm p-4 p-md-5">
+        <div class="d-flex align-items-center gap-2 text-muted small mb-2">
+            <img src="/images/kurumsal/saat.svg" alt="" width="18" height="18" />
+            <span>@okumaDakika dk okuma</span>
+        </div>
+        <h1 class="fw-bold h2 mb-3">Zayıflama İğnesi ve Beslenme</h1>
+        <p class="lead text-secondary">Zayıflama iğneleri yalnızca hekim değerlendirmesiyle kullanılmalıdır. İştah azaldığında protein, vitamin ve kas kaybını önleyen planlı bir beslenme şarttır.</p>
+        <hr class="my-4" />
+        <div class="rehber-metin">
+            <p>Günümüzde sık kullanılan zayıflama iğneleri, GLP-1 hormonunun etkisini taklit eden reçeteli ilaçlardır. Midenin boşalmasını yavaşlatır, tokluk hissini uzatır ve beyindeki iştah sinyallerini azaltır. Yalnızca hekim değerlendirmesiyle, uygun hastalarda kullanılmalıdır.</p>
+            <h3>Beslenme neden bu kadar önemli?</h3>
+            <ul>
+                <li>Kas kaybı: Yeterli protein alınmazsa verilen kilonun bir kısmı kastan gelebilir ve metabolizma yavaşlar.</li>
+                <li>Vitamin ve mineral eksikliği: Demir, B12, D vitamini ve kalsiyum eksikliği riski artar.</li>
+                <li>Yan etkilerin artması: Yağlı, kızartılmış ve aşırı şekerli yiyecekler bulantı, şişkinlik ve hazımsızlığı artırabilir.</li>
+                <li>Kabızlık ve halsizlik: Az yemek ve az su kabızlığa yol açabilir.</li>
+                <li>Kalıcı alışkanlık eksikliği: Sağlıklı beslenme öğrenilmezse tedavi bittiğinde eski düzene dönmek ve kilo geri almak kolaylaşır.</li>
+            </ul>
+            <h3>Diyetisyen neden gerekli?</h3>
+            <p>Diyetisyen, kişiye özel beslenme planı hazırlar ve kas kütlesini korumak için protein ile sıvı ihtiyacını belirler. Vücut analiziyle kaybedilen kilonun yağdan mı kastan mı geldiğini takip eder. Bulantı, reflü ve kabızlık gibi yan etkilerde besin seçimi konusunda yönlendirir ve tedavi sonrası kilo koruma planını birlikte oluşturur.</p>
+            <h3>Beslenme önerileri</h3>
+            <ul>
+                <li>Her öğünde protein bulundurun: Yumurta, yoğurt, peynir, kefir, tavuk, balık, yağsız kırmızı et ve kurubaklagiller.</li>
+                <li>Az ve sık yiyin; küçük porsiyonlar bulantı ve şişkinliği azaltır.</li>
+                <li>Yavaş yiyin ve doyunca durun.</li>
+                <li>Gün boyu düzenli su için.</li>
+                <li>Sebze, meyve ve tam tahılla lifi ihmal etmeyin.</li>
+                <li>Yağlı, kızartılmış ve çok şekerli yiyecekleri sınırlayın.</li>
+                <li>Alkol ve gazlı içecekleri azaltın.</li>
+                <li>Direnç egzersizleriyle kas kaybını önlemeye destek olun.</li>
+            </ul>
+            <h3>İğneyi bırakınca kilo geri alınır mı?</h3>
+            <p>İştah, bırakıldıktan sonra eski düzeyine dönebilir. Beslenme alışkanlıkları değişmemişse kilo geri alımı sık görülür. Tedavi süresince diyetisyenle çalışan, düzenli egzersiz yapan ve bırakma dönemini planlayan kişiler verdikleri kiloyu daha kolay korur.</p>
+            <h3>Sıkça sorulan sorular</h3>
+            <p>Zayıflama iğnesi kullanırken diyet yapmak gerekir mi? Evet; iştah azalır ama besin kalitesi kendiliğinden düzelmez. Diyetisyen olmadan kullanılabilir mi? Teknik olarak mümkündür, ancak kas kaybı, besin eksiklikleri ve kilo geri alımı riski artar. Herkes kullanabilir mi? Hayır; gebelik, emzirme ve bazı hastalıklarda kullanılmaz, yalnızca hekim değerlendirmesi sonrası uygun kişilerde kullanılır.</p>
+        </div>
+        <p class="small text-muted border-top pt-3 mt-4 mb-0">Bu içerik bilgilendirme amaçlıdır; tanı ve tedavi için mutlaka bir hekime başvurunuz.</p>
+    </article>
+</div>

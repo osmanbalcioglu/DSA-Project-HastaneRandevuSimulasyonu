@@ -1,0 +1,285 @@
+@model HastaneRandevuSimulasyonu.Models.UlasimPlanlayiciViewModel
+@{
+    ViewData["Title"] = "İletişim ve Ulaşım";
+    bool isLoggedIn = Context.Session.GetInt32("UserId").HasValue;
+    string adresKodlu = Uri.EscapeDataString(Model.Adres);
+    string hedefAdres = Uri.EscapeDataString("Ünalan Mah. Ünalan Sk. D100 Karayolu Yanyol 34700 Üsküdar İstanbul");
+}
+<style>
+    html { scroll-behavior: smooth; }
+    .iletisim-hero { background: linear-gradient(135deg, #f4f8fc 0%, #e9f2fa 60%, #e7f6f4 100%); border: 1px solid #dce7f3; }
+    .iletisim-kart { border: 1px solid #e3ebf3; border-radius: 0.9rem; background-color: #ffffff; box-shadow: 0 0.25rem 0.9rem rgba(15, 23, 42, 0.05); }
+    .iletisim-baslik { font-weight: 700; color: #0b579b; margin-bottom: 0.75rem; }
+    .iletisim-satir { padding: 0.5rem 0; border-bottom: 1px solid #eef2f6; font-size: 0.92rem; }
+    .iletisim-satir:last-child { border-bottom: none; }
+    .harita-cerceve { width: 100%; height: 340px; border: 0; display: block; }
+    .rota-adim { padding: 0.55rem 0.75rem; border-left: 3px solid #0d6efd; background: #f8fbfe; border-radius: 0.5rem; margin-bottom: 0.5rem; font-size: 0.92rem; }
+    .oneri-kutusu { top: 100%; left: 0; max-height: 260px; overflow-y: auto; }
+</style>
+
+<div id="iletisim-ust" class="container py-4">
+    <!-- ÜST BANNER -->
+    @{
+        var iletisimBanner = new HastaneRandevuSimulasyonu.Models.BannerModel
+        {
+            Gorsel = "/images/banner/iletisim-foto.jpg",
+            FotoSagda = true,
+            Etiket = "Konum ve İletişim",
+            Baslik = "İletişim ve Ulaşım",
+            AltBaslik = "Adresinizi yazın, hastaneye en kısa yolu birlikte bulalım.",
+            BirincilMetin = "Adresimden Nasıl Gelirim?",
+            BirincilUrl = "#adres-planlayici",
+            IkincilMetin = isLoggedIn ? "Randevu Paneline Git" : "Randevu Al",
+            IkincilUrl = isLoggedIn ? Url.Action("Index", "Dashboard") : Url.Action("Login", "Account")
+        };
+    }
+    <div class="mb-4">
+        <partial name="_Banner" model="iletisimBanner" />
+    </div>
+
+    <!-- İLETİŞİM KARTLARI -->
+    <div class="row g-4 mb-4">
+        <div class="col-md-4">
+            <div class="iletisim-kart p-4 h-100">
+                <div class="birim-ikon mb-3"><img src="/images/kurumsal/telefon.svg" alt="" width="32" height="32" /></div>
+                <h5 class="iletisim-baslik">Telefon</h5>
+                <div class="iletisim-satir"><strong>Santral:</strong> <span class="text-muted">+90 (216) 280 00 00</span></div>
+                <div class="iletisim-satir"><strong>Faks:</strong> <span class="text-muted">+90 (216) 280 00 01</span></div>
+                <div class="iletisim-satir"><strong>Hasta İlişkileri:</strong> <span class="text-muted">+90 (216) 280 00 02</span></div>
+                <div class="iletisim-satir"><strong>E-Posta:</strong> <span class="text-muted">iletisim@hastanerandevu.local</span></div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="iletisim-kart p-4 h-100 d-flex flex-column">
+                <div class="birim-ikon mb-3"><img src="/images/kurumsal/konum.svg" alt="" width="32" height="32" /></div>
+                <h5 class="iletisim-baslik">Adres</h5>
+                <p class="text-muted small lh-lg mb-3">
+                    Ünalan Mah. Ünalan Sk. D100 Karayolu Yanyol<br />
+                    34700 Üsküdar / İstanbul
+                </p>
+                <div class="mt-auto">
+                    <a href="https://www.google.com/maps/dir/?api=1&destination=@hedefAdres" target="_blank" rel="noopener noreferrer" class="btn btn-outline-primary btn-sm fw-semibold">Google Haritalar'da Yol Tarifi Al →</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="iletisim-kart p-4 h-100">
+                <div class="birim-ikon mb-3"><img src="/images/kurumsal/saat.svg" alt="" width="32" height="32" /></div>
+                <h5 class="iletisim-baslik">Çalışma Saatleri</h5>
+                <div class="iletisim-satir"><strong>Hafta içi:</strong> <span class="text-muted">08:30–11:45 / 13:00–16:45</span></div>
+                <div class="iletisim-satir"><strong>Randevu:</strong> <span class="text-muted">Pazartesi–Cuma, 15 dakikalık aralıklarla</span></div>
+                <div class="iletisim-satir"><strong>Online:</strong> <a asp-controller="Dashboard" asp-action="Index" class="text-primary fw-semibold text-decoration-none">Randevu Al →</a></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ADRES PLANLAYICI -->
+    <section id="adres-planlayici" class="mb-4">
+        <div class="iletisim-kart p-4 p-md-5">
+            <div class="text-center mb-4">
+                <h2 class="fw-bold h3 mb-2">Adresinizden Nasıl Gelirsiniz?</h2>
+                <p class="text-muted mb-0">İlçenizi yazın, hastaneye en kısa yolu ilçeler arası yol ağı üzerinden bulalım.</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-lg-5">
+                    <form method="get" asp-controller="Home" asp-action="IletisimVeUlasim" autocomplete="off" class="mb-3">
+                        <label for="adresInput" class="form-label fw-semibold">Adresiniz</label>
+                        <div class="position-relative">
+                            <div class="input-group">
+                                <input type="text" id="adresInput" name="adres" value="@Model.Adres" class="form-control" placeholder="Örn: Pendik, Kartal, Kadıköy..." />
+                                <button class="btn btn-primary" type="submit">Hesapla</button>
+                            </div>
+                            <div id="oneriKutusu" class="list-group position-absolute w-100 shadow-sm d-none oneri-kutusu" style="z-index: 10;"></div>
+                        </div>
+                        <div class="form-text">Tam adres yerine ilçe adını yazmanız yeterli.</div>
+                    </form>
+
+                    @if (!string.IsNullOrEmpty(Model.Mesaj))
+                    {
+                        <div class="alert alert-warning small">@Model.Mesaj</div>
+                    }
+
+                    @if (Model.Bulundu)
+                    {
+                        <div class="p-3 rounded-3 bg-light border mb-3">
+                            <div class="small text-muted">Başlangıç ilçesi</div>
+                            <div class="fw-bold">@Model.BaslangicIlce?.Name</div>
+                            <div class="small text-muted mt-2">Toplam yaklaşık mesafe</div>
+                            <div class="fs-4 fw-bold text-primary">@Model.ToplamKm.ToString("0") km</div>
+                        </div>
+
+                        <ol class="list-unstyled mb-3">
+                            @foreach (var adim in Model.Adimlar)
+                            {
+                                <li class="rota-adim">
+                                    <span class="fw-semibold">@adim.FromName</span> → <span class="fw-semibold">@adim.ToName</span>
+                                    <span class="text-muted">· yaklaşık @adim.Km.ToString("0") km</span>
+                                </li>
+                            }
+                        </ol>
+
+                        <a href="https://www.google.com/maps/dir/?api=1&origin=@adresKodlu&destination=@hedefAdres" target="_blank" rel="noopener noreferrer" class="btn btn-outline-primary btn-sm fw-semibold">Google Haritalar'da Gerçek Rotayı Aç →</a>
+                    }
+                </div>
+
+                <div class="col-lg-7">
+                    @await Html.PartialAsync("_RotaGrafi", Model)
+                </div>
+            </div>
+
+            <p class="small text-muted mt-4 mb-0">
+                Not: Grafikteki konumlar şematiktir, ölçekli değildir. İlçeler arası mesafeler yaklaşık değerlerdir. Boğaz geçişleri (köprü ve feribot) da ağa dahildir. Güncel ve gerçek yol tarifi için harita uygulamasını kullanın.
+            </p>
+        </div>
+    </section>
+
+    <!-- VERİ YAPILARI AÇIKLAMASI -->
+    <section class="mb-4">
+        <div class="text-center mb-4">
+            <h2 class="fw-bold h4 mb-2">Bu Hesap Nasıl Yapılıyor?</h2>
+            <p class="text-muted mb-0">Arka planda iki temel veri yapısı çalışıyor.</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="iletisim-kart p-4 h-100">
+                    <span class="badge bg-primary mb-2">Graf (Çizge)</span>
+                    <h5 class="fw-bold">İlçeler bir ağ olarak tutulur</h5>
+                    <p class="text-muted small lh-lg">Her ilçe bir <strong>düğüm</strong>, aralarındaki yollar ise ağırlıklı bir <strong>kenar</strong>dır. Ağırlık, yaklaşık kilometredir. Projede bu yapı <code>HospitalGraph</code> sınıfıyla tutuluyor.</p>
+                    <p class="text-muted small lh-lg mb-0">En kısa yolu bulmak için <strong>Dijkstra algoritması</strong> kullanılır. Başlangıç ilçesinden başlayarak her adımda henüz işlenmemiş, en kısa mesafeli düğüm seçilir ve komşularının mesafesi güncellenir. Bu seçim öncelik kuyruğu (priority queue) ile yapılır.</p>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="iletisim-kart p-4 h-100">
+                    <span class="badge bg-success mb-2">Ağaç (Trie)</span>
+                    <h5 class="fw-bold">Adres önerileri ağaçtan gelir</h5>
+                    <p class="text-muted small lh-lg">Yazdığınız harfler, her düğümün bir harfi temsil ettiği bir ağacın köklerinden başlayarak izlenir. Bu önekle başlayan ilçe adları ağacın alt dallarında bulunur.</p>
+                    <p class="text-muted small lh-lg mb-0">Ön ek araması yazdığınız harf sayısı kadar adım atar ve bulunan adları listeler. Projede bu yapı <code>DistrictTrie</code> sınıfıyla tutuluyor.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HARİTA -->
+    <div class="iletisim-kart overflow-hidden mb-4">
+        <div class="px-4 py-3 bg-light border-bottom d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <div>
+                <span class="fw-bold text-dark">Yerleşke Konumu</span>
+                <span class="text-muted small ms-2">Ünalan Mah. Ünalan Sk. D100 Karayolu Yanyol 34700 Üsküdar / İstanbul</span>
+            </div>
+            <span class="badge bg-primary">Hafta İçi: 08:30–11:45 / 13:00–16:45</span>
+        </div>
+        <iframe class="harita-cerceve"
+                title="Hastane Konum Haritası"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                src="https://www.openstreetmap.org/export/embed.html?bbox=29.0620%2C40.9965%2C29.0760%2C41.0035&amp;layer=mapnik&amp;marker=41.0001%2C29.0689">
+        </iframe>
+        <div class="px-4 py-2 bg-light border-top d-flex flex-wrap justify-content-between align-items-center gap-2 small text-muted">
+            <span>D100 Karayolu Yanyol üzeri, Ünalan Metro ve Metrobüs duraklarına yürüme mesafesinde</span>
+            <a href="https://www.openstreetmap.org/?mlat=41.0001&amp;mlon=29.0689#map=17/41.0001/29.0689" target="_blank" rel="noopener noreferrer" class="fw-semibold text-primary text-decoration-none">Haritayı Büyük Görünümde Aç →</a>
+        </div>
+    </div>
+
+    <!-- BİZE ULAŞIN -->
+    <section id="bize-ulasin" class="mb-4">
+        <div class="iletisim-kart p-4 p-md-5">
+            <div class="row g-4 align-items-center">
+                <div class="col-lg-5">
+                    <img src="/images/banner/saglik-banner-foto.jpg" alt="" class="w-100 rounded-4 shadow-sm" style="object-fit: cover; min-height: 300px;" />
+                </div>
+                <div class="col-lg-7">
+                    <div class="small text-primary fw-semibold mb-1">Bize Ulaşın</div>
+                    <h2 class="fw-bold mb-3">Sizin İçin Buradayız</h2>
+
+                    @if (Model.Gonderildi)
+                    {
+                        <div class="alert alert-success">Mesajınız alındı. En kısa sürede size dönüş yapacağız.</div>
+                    }
+
+                    <form asp-controller="Home" asp-action="IletisimMesaj" method="post" novalidate>
+                        <div class="mb-3">
+                            <input asp-for="Form.Isim" class="form-control form-control-lg" placeholder="İsminiz" />
+                            <span asp-validation-for="Form.Isim" class="text-danger small"></span>
+                        </div>
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-6">
+                                <input asp-for="Form.Eposta" class="form-control form-control-lg" placeholder="E-posta" />
+                                <span asp-validation-for="Form.Eposta" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <input asp-for="Form.Telefon" class="form-control form-control-lg" placeholder="Telefon (5554443322)" />
+                                <span asp-validation-for="Form.Telefon" class="text-danger small"></span>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <textarea asp-for="Form.Mesaj" class="form-control" rows="5" placeholder="Mesajınız"></textarea>
+                            <span asp-validation-for="Form.Mesaj" class="text-danger small"></span>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-lg px-5 fw-semibold shadow-sm">Gönder</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ALT GEZİNME -->
+    <div class="p-3 p-md-4 rounded-4 bg-light border d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <div class="d-flex flex-wrap gap-2">
+            <a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary btn-sm">Anasayfa</a>
+            <a asp-controller="Home" asp-action="Kurumsal" class="btn btn-outline-secondary btn-sm">Kurumsal</a>
+            <a asp-controller="Home" asp-action="TibbiBirimler" class="btn btn-outline-secondary btn-sm">Tıbbi Birimler</a>
+        </div>
+        <a href="#iletisim-ust" class="btn btn-link btn-sm text-decoration-none fw-semibold">↑ Yukarı Çık</a>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        (function () {
+            var input = document.getElementById('adresInput');
+            var kutu = document.getElementById('oneriKutusu');
+            if (!input || !kutu) { return; }
+            var zamanlayici = null;
+
+            function gizle() {
+                kutu.classList.add('d-none');
+                kutu.innerHTML = '';
+            }
+
+            function goster(liste) {
+                kutu.innerHTML = '';
+                if (!liste || liste.length === 0) { gizle(); return; }
+                liste.forEach(function (ad) {
+                    var secenek = document.createElement('button');
+                    secenek.type = 'button';
+                    secenek.className = 'list-group-item list-group-item-action';
+                    secenek.textContent = ad;
+                    secenek.addEventListener('click', function () {
+                        input.value = ad;
+                        gizle();
+                        input.form.submit();
+                    });
+                    kutu.appendChild(secenek);
+                });
+                kutu.classList.remove('d-none');
+            }
+
+            input.addEventListener('input', function () {
+                clearTimeout(zamanlayici);
+                var sorgu = input.value.trim();
+                if (sorgu.length < 2) { gizle(); return; }
+                zamanlayici = setTimeout(function () {
+                    fetch('/Home/IlceOner?q=' + encodeURIComponent(sorgu))
+                        .then(function (yanit) { return yanit.json(); })
+                        .then(goster)
+                        .catch(gizle);
+                }, 180);
+            });
+
+            document.addEventListener('click', function (olay) {
+                if (olay.target !== input && !kutu.contains(olay.target)) { gizle(); }
+            });
+        })();
+    </script>
+}

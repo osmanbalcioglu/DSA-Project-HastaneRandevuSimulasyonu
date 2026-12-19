@@ -1,0 +1,325 @@
+@{
+    ViewData["Title"] = "Kurumsal";
+    bool isLoggedIn = Context.Session.GetInt32("UserId").HasValue;
+}
+
+<style>
+    html {
+        scroll-behavior: smooth;
+    }
+
+    .kurumsal-hero {
+        background: linear-gradient(135deg, #f4f8fc 0%, #e9f2fa 60%, #e7f6f4 100%);
+        border: 1px solid #dce7f3;
+    }
+
+    .kurumsal-nav-pills .nav-link {
+        color: #334e68;
+        background-color: #ffffff;
+        border: 1px solid #d9e2ec;
+        border-radius: 50rem;
+        padding: 0.35rem 0.9rem;
+        font-size: 0.85rem;
+        font-weight: 500;
+        transition: all 0.18s ease;
+    }
+
+        .kurumsal-nav-pills .nav-link:hover {
+            background-color: #0d6efd;
+            border-color: #0d6efd;
+            color: #ffffff;
+        }
+
+    .kurumsal-card {
+        border: 1px solid #e6edf5 !important;
+        border-radius: 0.85rem !important;
+        transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+        .kurumsal-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0.5rem 1.25rem rgba(15, 23, 42, 0.06) !important;
+        }
+
+    .vurgu-sol {
+        border-left: 4px solid #0d6efd !important;
+    }
+
+    .tarihce-cerceve {
+        background: linear-gradient(180deg, #ffffff 0%, #f8fbfe 100%);
+        border-left: 4px solid #198754 !important;
+    }
+</style>
+
+<div id="kurumsal-ust" class="container py-4">
+    <!-- KURUMSAL BANNER -->
+    @{
+        var kurumsalBanner = new HastaneRandevuSimulasyonu.Models.BannerModel
+        {
+            Gorsel = "/images/banner/kurumsal-foto.jpg",
+            FotoSagda = true,
+            Etiket = "Kurumsal Kimlik",
+            Baslik = "Kurumsal Yaklaşımımız",
+            AltBaslik = "İnsan sağlığını merkeze alan, güvenli ve nitelikli sağlık hizmeti anlayışımız.",
+            BirincilMetin = isLoggedIn ? "Randevu Paneline Git" : "Randevu Al",
+            BirincilUrl = isLoggedIn ? Url.Action("Index", "Dashboard") : Url.Action("Login", "Account"),
+            IkincilMetin = "Tıbbi Birimler",
+            IkincilUrl = Url.Action("TibbiBirimler", "Home")
+        };
+    }
+    <div class="mb-4">
+        <partial name="_Banner" model="kurumsalBanner" />
+    </div>
+
+    <!-- Üst Tanıtım ve Öne Çıkan Göstergeler -->
+    <div class="p-4 p-md-5 mb-3 rounded-4 kurumsal-hero shadow-sm">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-7">
+                <span class="badge bg-primary bg-opacity-10 text-primary border border-primary-subtle px-3 py-2 rounded-pill mb-2">
+                    Kurumsal Kimlik
+                </span>
+                <h1 class="fw-bold text-dark mb-2">Hakkımızda ve Kurumsal Yaklaşımımız</h1>
+                <p class="lead text-secondary mb-0" style="font-size: 1.05rem; line-height: 1.7;">
+                    İnsan sağlığını merkeze alan, bilimsel gelişmeleri yakından izleyen ve her hastaya güvenli, erişilebilir ve nitelikli sağlık hizmeti sunmayı esas alan modern bir sağlık kurumu olarak faaliyet gösteriyoruz. İlk adımdan tedavi sonrasına kadar hastalarımızı ve yakınlarını özenle dinliyor; şeffaf, saygılı ve sürdürülebilir bir sağlık deneyimi sunuyoruz.
+                </p>
+                <a asp-controller="Dashboard" asp-action="Index" class="btn btn-primary px-4 py-2 fw-semibold shadow-sm mt-4">
+                    @(isLoggedIn ? "Randevu Paneline Git" : "Randevu Al")
+                </a>
+            </div>
+            </div>
+
+    </div>
+
+    <!-- Bölüm Hızlı Atlama Menüsü -->
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4 px-1">
+        <div class="nav kurumsal-nav-pills gap-2">
+            <a class="nav-link" href="#misyon-vizyon">Misyon, Vizyon ve Amaçlar</a>
+            <a class="nav-link" href="#degerler-etik">Değerler ve Etik İlkeler</a>
+            <a class="nav-link" href="#kalite-taahhut">Kalite ve Taahhütler</a>
+            <a class="nav-link" href="#tarihce">Tarihçemiz</a>
+            <a class="nav-link" href="#guvenlik-kvkk">Bilgi Güvenliği ve KVKK</a>
+        </div>
+    </div>
+
+    <!-- Misyon, Vizyon ve Amaçlar -->
+    <section id="misyon-vizyon" class="mb-4">
+        <div class="row g-4">
+            <div class="col-lg-6">
+                <div class="card h-100 shadow-sm kurumsal-card vurgu-sol">
+                    <div class="card-body p-4">
+                        <div class="birim-ikon mb-3"><img src="/images/kurumsal/misyon.svg" alt="" width="32" height="32" /></div>
+                        <span class="badge bg-primary mb-2">Yönümüz</span>
+                        <h4 class="fw-bold text-dark mb-3">Misyon ve Vizyonumuz</h4>
+
+                        <h6 class="fw-bold text-primary mb-1">Misyonumuz</h6>
+                        <p class="text-muted lh-lg mb-3">
+                            Ulusal ve uluslararası bilimsel gelişmeleri yakından izleyerek, değişen koşullara hızla uyum sağlayarak; hasta ve çalışan memnuniyeti ile güvenliğini ön planda tutan, nitelikli ve bütüncül sağlık hizmeti sunmaktır.
+                        </p>
+
+                        <h6 class="fw-bold text-primary mb-1">Vizyonumuz</h6>
+                        <p class="text-muted lh-lg mb-0">
+                            İnsan hayatına saygı duyan, modern teknolojiyi şefkat ve bilimsellikle buluşturan; yenilikçi, akılcı, güvenilir ve sürdürülebilir hizmet anlayışıyla örnek gösterilen bir sağlık kurumu olmaktır.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="card h-100 shadow-sm kurumsal-card">
+                    <div class="card-body p-4">
+                        <div class="birim-ikon mb-3"><img src="/images/kurumsal/amaclar.svg" alt="" width="32" height="32" /></div>
+                        <span class="badge bg-info text-dark mb-2">Stratejik Hedefler</span>
+                        <h4 class="fw-bold text-dark mb-3">Temel Amaçlarımız</h4>
+                        <div class="d-flex flex-column gap-3">
+                            <div class="p-3 rounded-3 bg-light border">
+                                <div class="fw-bold text-dark small mb-1">01 • Kurumsal Kapasite ve Yönetim</div>
+                                <div class="text-muted small lh-base">Kurumsallaşmayı ve profesyonelleşmeyi güçlendirerek yönetim kapasitesini ve birimler arası uyumu artırmak.</div>
+                            </div>
+                            <div class="p-3 rounded-3 bg-light border">
+                                <div class="fw-bold text-dark small mb-1">02 • Nitelikli ve Güvenli Sağlık Hizmeti</div>
+                                <div class="text-muted small lh-base">İnsan odaklı, kolay erişilebilir, güvenli ve ölçülebilir kalitede sağlık hizmeti sunmak.</div>
+                            </div>
+                            <div class="p-3 rounded-3 bg-light border">
+                                <div class="fw-bold text-dark small mb-1">03 • Sürdürülebilirlik ve Verimlilik</div>
+                                <div class="text-muted small lh-base">Hizmet kalitesinden ödün vermeden kaynakları verimli kullanarak mali ve çevresel sürdürülebilirliği sağlamak.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Değerler ve Etik İlkeler -->
+    <section id="degerler-etik" class="mb-4">
+        <div class="row g-4">
+            <div class="col-lg-7">
+                <div class="card h-100 shadow-sm kurumsal-card">
+                    <div class="card-body p-4">
+                        <span class="badge bg-secondary mb-2">Kurum Kültürü</span>
+                        <h4 class="fw-bold text-dark mb-3">Değerlerimiz</h4>
+                        <div class="row g-2">
+                            <div class="col-sm-6">
+                                <div class="p-3 rounded-3 bg-light border h-100">
+                                    <div class="d-flex align-items-center gap-2 mb-1"><img src="/images/kurumsal/deger-hasta.svg" alt="" width="28" height="28" /><span class="fw-semibold text-dark small">Hasta Odaklılık</span></div>
+                                    <div class="text-muted small">Empati, duyarlılık ve saygı</div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="p-3 rounded-3 bg-light border h-100">
+                                    <div class="d-flex align-items-center gap-2 mb-1"><img src="/images/kurumsal/deger-guven.svg" alt="" width="28" height="28" /><span class="fw-semibold text-dark small">Güven ve Dürüstlük</span></div>
+                                    <div class="text-muted small">Şeffaflık, hakkaniyet ve tutarlılık</div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="p-3 rounded-3 bg-light border h-100">
+                                    <div class="d-flex align-items-center gap-2 mb-1"><img src="/images/kurumsal/guvenlik.svg" alt="" width="28" height="28" /><span class="fw-semibold text-dark small">Hasta ve Çalışan Güvenliği</span></div>
+                                    <div class="text-muted small">Koruyucu ve önleyici yaklaşım</div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="p-3 rounded-3 bg-light border h-100">
+                                    <div class="d-flex align-items-center gap-2 mb-1"><img src="/images/kurumsal/deger-ekip.svg" alt="" width="28" height="28" /><span class="fw-semibold text-dark small">Ekip Ruhu ve İş Birliği</span></div>
+                                    <div class="text-muted small">Dayanışma ve disiplinler arası uyum</div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="p-3 rounded-3 bg-light border h-100">
+                                    <div class="d-flex align-items-center gap-2 mb-1"><img src="/images/kurumsal/deger-bilim.svg" alt="" width="28" height="28" /><span class="fw-semibold text-dark small">Bilimsellik ve Yenilik</span></div>
+                                    <div class="text-muted small">Sürekli öğrenme ve gelişim</div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="p-3 rounded-3 bg-light border h-100">
+                                    <div class="d-flex align-items-center gap-2 mb-1"><img src="/images/kurumsal/deger-cevre.svg" alt="" width="28" height="28" /><span class="fw-semibold text-dark small">Çevre ve Toplum Bilinci</span></div>
+                                    <div class="text-muted small">Doğal kaynakların korunması</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-5">
+                <div class="card h-100 shadow-sm kurumsal-card">
+                    <div class="card-body p-4">
+                        <div class="birim-ikon mb-3"><img src="/images/kurumsal/etik.svg" alt="" width="32" height="32" /></div>
+                        <span class="badge bg-secondary mb-2">Mesleki Standart</span>
+                        <h4 class="fw-bold text-dark mb-3">Etik İlkelerimiz</h4>
+                        <ul class="list-unstyled text-muted small lh-lg mb-0">
+                            <li class="mb-2">• İnsana saygı duyar, ayrımcılık yapmayız.</li>
+                            <li class="mb-2">• Hasta haklarını, mahremiyeti ve veri gizliliğini koruruz.</li>
+                            <li class="mb-2">• Hasta, yakın ve çalışan güvenliğini önceliklendiririz.</li>
+                            <li class="mb-2">• Mesleki etik, bilimsel doğruluk ve tarafsızlıkla çalışırız.</li>
+                            <li class="mb-0">• Hatalardan öğrenir, şeffaf ve sürekli iyileşen bir yapı kurarız.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Kalite Politikası ve Kurumsal Taahhütler -->
+    <section id="kalite-taahhut" class="mb-4">
+        <div class="card shadow-sm kurumsal-card">
+            <div class="card-body p-4 p-md-5">
+                <div class="birim-ikon mb-3"><img src="/images/kurumsal/kalite.svg" alt="" width="32" height="32" /></div>
+                        <span class="badge bg-primary mb-2">Kalite ve Güvence</span>
+                <h4 class="fw-bold text-dark mb-3">Kalite Politikamız ve Kurumsal Taahhütlerimiz</h4>
+                <p class="text-muted lh-lg mb-4">
+                    Hastanemiz; deneyimli, eğitimli ve kendini sürekli geliştiren kadrosuyla; hizmeti zamanında, planlı ve en az hata ile yürütmeyi; hasta ve çalışan sağlığını korumayı; ilgili mevzuat ve kalite standartlarına tavizsiz uymayı taahhüt eder. Atıkların değerlendirilmesi ve doğal kaynakların dikkatli kullanılmasıyla çevreye duyarlı, güvenli ve sürdürülebilir bir sağlık yaklaşımını benimser.
+                </p>
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <div class="p-3 bg-light border rounded-3 h-100">
+                            <div class="fw-bold text-dark mb-1">Hasta ve Çalışan Güvenliği</div>
+                            <p class="small text-muted mb-0 lh-base">Enfeksiyon kontrolü, sterilizasyon, güvenlik protokolleri ve düzenli eğitimlerle güvenli bir ortam sağlarız.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="p-3 bg-light border rounded-3 h-100">
+                            <div class="fw-bold text-dark mb-1">Sürekli İyileştirme ve Kalite</div>
+                            <p class="small text-muted mb-0 lh-base">Memnuniyet ölçümleri, klinik göstergeler ve süreç analizleriyle hizmet kalitemizi düzenli geliştiririz.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="p-3 bg-light border rounded-3 h-100">
+                            <div class="fw-bold text-dark mb-1">Çevre ve Kaynak Verimliliği</div>
+                            <p class="small text-muted mb-0 lh-base">Atık yönetimi, doğal kaynak tasarrufu ve mevzuata tam uyumla sürdürülebilir bir yapı koruruz.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tarihçe -->
+    <section id="tarihce" class="mb-4">
+        <div class="card shadow-sm kurumsal-card tarihce-cerceve">
+            <div class="card-body p-4 p-md-5">
+                <div class="birim-ikon mb-3"><img src="/images/kurumsal/tarihce.svg" alt="" width="32" height="32" /></div>
+                        <span class="badge bg-success mb-2">Tarihçemiz</span>
+                <h4 class="fw-bold text-dark mb-3">Köklü Bir Şifa Geleneğinden Çağdaş Sağlık Hizmetine</h4>
+
+                <p class="text-muted lh-lg">
+                    Şifa verme geleneği, yalnızca duvarların içinde değil; insanın acısını dindirme, umudu tazeleme ve bilimi merhametle buluşturma iradesinde yaşar. Yüzyıllar boyunca darüşşifalardan modern hastane yerleşkelerine uzanan bu köklü yolculukta, sağlık hizmetinin özü hiç değişmedi: her bireye şefkatle, saygıyla ve sorumlulukla yaklaşmak.
+                </p>
+
+                <p class="text-muted lh-lg">
+                    Tarih boyunca farklı dönemlerde isimleri, yapıları ve imkânları değişse de; koruyucu hekimliğin, hasta bakımının, sterilizasyon ve güvenli tedavi anlayışının her çağda yeniden güçlendiği görüldü. Küçük kliniklerden müstakil binalara, ihtisas servislerinden modern poliklinik ve yataklı tedavi komplekslerine uzanan bu gelişim çizgisi, bugünkü kurumsal birikimimizin temelini oluşturdu.
+                </p>
+
+                <p class="text-muted lh-lg mb-0">
+                    Bugün ise geçmişten devralınan o köklü hizmet bilincini çağdaş tıp teknolojisi, çok disiplinli uzmanlık ve planlı yönetim anlayışıyla birleştiriyor; her geçen gün daha erişilebilir, daha güvenli ve daha insan odaklı bir sağlık geleceği inşa ediyoruz.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bilgi Güvenliği ve KVKK -->
+    <section id="guvenlik-kvkk" class="mb-4">
+        <div class="row g-4">
+            <div class="col-lg-6">
+                <div class="card h-100 shadow-sm kurumsal-card">
+                    <div class="card-body p-4">
+                        <div class="birim-ikon mb-3"><img src="/images/kurumsal/guvenlik.svg" alt="" width="32" height="32" /></div>
+                        <span class="badge bg-dark mb-2">Veri ve Sistem Güvenliği</span>
+                        <h5 class="fw-bold text-dark mb-2">Bilgi Güvenliği Politikamız</h5>
+                        <p class="text-muted small lh-lg mb-3">
+                            Kurumsal verilerin ve sağlık bilgilerinin <strong>gizlilik</strong>, <strong>bütünlük</strong> ve <strong>erişilebilirlik</strong> ilkeleri doğrultusunda korunmasını esas alırız. Yetkisiz erişim, veri kaybı ve ihlallere karşı teknik ve idari tedbirleri uygular, bilgi güvenliği yönetim standartlarını ve yasal yükümlülükleri düzenli olarak gözden geçiririz.
+                        </p>
+                        <div class="p-2 rounded bg-light border small text-muted">
+                            <strong>Temel İlkeler:</strong> Yetkisiz paylaşımın önlenmesi, kayıtların bütünlüğü, kesintisiz erişilebilirlik ve düzenli denetim.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="card h-100 shadow-sm kurumsal-card">
+                    <div class="card-body p-4">
+                        <div class="birim-ikon mb-3"><img src="/images/kurumsal/kvkk.svg" alt="" width="32" height="32" /></div>
+                        <span class="badge bg-dark mb-2">Mahremiyet ve Mevzuat</span>
+                        <h5 class="fw-bold text-dark mb-2">Kişisel Verilerin Korunması (KVKK)</h5>
+                        <p class="text-muted small lh-lg mb-3">
+                            6698 sayılı Kişisel Verilerin Korunması Kanunu ve ilgili sağlık mevzuatı kapsamında; başvuru, kimlik, iletişim ve tıbbi süreçlere ilişkin veriler yalnızca hizmetin yürütülmesi, yasal yükümlülüklerin yerine getirilmesi ve kalite/güvenlik süreçleri amacıyla özenle işlenir ve muhafaza edilir.
+                        </p>
+                        <div class="p-2 rounded bg-light border small text-muted">
+                            <strong>Haklarınız:</strong> Bilgi talep etme, düzeltme/silme isteme, aktarımı öğrenme ve mevzuattan doğan başvuru hakları saklıdır.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Alt Yönlendirme Şeridi -->
+    <div class="p-3 p-md-4 rounded-4 bg-light border d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <div class="d-flex flex-wrap gap-2">
+            <a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary btn-sm">Anasayfa</a>
+            <a asp-controller="Home" asp-action="TibbiBirimler" class="btn btn-outline-secondary btn-sm">Tıbbi Birimler</a>
+            <a asp-controller="Home" asp-action="IletisimVeUlasim" class="btn btn-outline-secondary btn-sm">İletişim ve Ulaşım</a>
+        </div>
+        <a href="#kurumsal-ust" class="btn btn-link btn-sm text-decoration-none fw-semibold">↑ Yukarı Çık</a>
+    </div>
+</div>

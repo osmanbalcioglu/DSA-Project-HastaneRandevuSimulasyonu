@@ -1,0 +1,40 @@
+@{
+    ViewData["Title"] = "Çocuklarda İhmale Gelmeyecek 3 Sorun!";
+    int okumaDakika = 2;
+}
+
+<div class="container py-4" style="max-width: 1140px;">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+        <a asp-controller="Home" asp-action="SaglikRehberi" class="btn btn-outline-secondary btn-sm">← Sağlık Rehberi'ne Dön</a>
+        <span class="badge bg-primary px-3 py-2">Sağlık Rehberi • Kulak Burun Boğaz</span>
+    </div>
+
+    <div class="rounded-4 overflow-hidden shadow-sm mb-4">
+        <img src="/images/saglik-rehberi/cocuk-sorunlari.jpg" alt="" class="w-100 d-block" style="aspect-ratio: 16 / 9; object-fit: cover;" />
+    </div>
+
+    <article class="bg-white rounded-4 shadow-sm p-4 p-md-5">
+        <div class="d-flex align-items-center gap-2 text-muted small mb-2">
+            <img src="/images/kurumsal/saat.svg" alt="" width="18" height="18" />
+            <span>@okumaDakika dk okuma</span>
+        </div>
+        <h1 class="fw-bold h2 mb-3">Çocuklarda İhmale Gelmeyecek 3 Sorun!</h1>
+        <p class="lead text-secondary">Kulakta sıvı birikmesi, bademcik ve geniz eti büyümesi erken fark edildiğinde, çocuğun işitme, uyku ve gelişimini koruyan tedavilerle yönetilebilir.</p>
+        <hr class="my-4" />
+        <div class="rehber-metin">
+            <p>Çocuklarda sık görülen kulak burun boğaz hastalıkları, sağlıklı gelişim açısından erken fark edilmelidir. Özellikle bademcik, geniz eti büyümesi ve kulakta sıvı birikmesi uyku düzenini bozabilir ve gelişme geriliğine yol açabilir.</p>
+            <h3>1. Kulakta sıvı birikmesi (seröz otit)</h3>
+            <p>Okul öncesi çocuklarda orta kulakta sıvı toplanması sık görülür. Hastalığın erken evresinde hafif bir işitme kaybı başlar; ağrı, ateş veya akıntı genellikle olmaz. Geniz eti büyüklüğü, sık geçirilen enfeksiyonlar ve alerjik yapı bu durumun nedenleri arasındadır.</p>
+            <p>Çocuğunuza seslendiğinizde birkaç kez tekrarlatması, derslerdeki başarısında düşüş veya televizyon sesini çok açması dikkat edilmesi gereken işaretlerdir. Erken dönemde nedenine yönelik ilaç tedavisiyle düzelebilir. Tıkanıklık sürer veya ilaçlar etkisiz kalırsa kulak zarına havalanma tüpü yerleştirilmesi gerekebilir; tüp genellikle 3–6 ay içinde kendiliğinden çıkar.</p>
+            <h3>2. Bademcik iltihabı</h3>
+            <p>Bademcikler, boğazın iki yanında yer alan ve mikroplara karşı savunmada görev yapan dokulardır. İltihaplanmaları ateş, boğaz ağrısı ve halsizlikle kendini gösterir ve genellikle doktorun verdiği ilaçlarla iyileşir. Yılda üç defadan fazla tekrarlayan, sürekli ilaç gerektiren enfeksiyonlarda, aşırı iri bademciklerde veya horlama ve nefes darlığında ameliyat gündeme gelebilir.</p>
+            <h3>3. Geniz eti büyümesi</h3>
+            <p>Geniz eti, burun ile boğaz arasında yer alır ve burundan giren mikroplara karşı antikor üretir. Büyümesi halinde burundan nefes almada güçlük, ağızdan nefes alma, genizden konuşma, horlama, uyku sırasında nefesi birkaç saniye tutma (uyku apnesi), iştahsızlık ve gelişme geriliği görülebilir.</p>
+            <p>Nefes güçlüğü, uyku apnesi, sık tekrarlayan geniz eti iltihabı veya konuşma bozukluğu varsa ameliyat önerilebilir. Ameliyat sonrasında çocuklar genellikle daha az hastalanır, çünkü vücuttaki diğer dokular da bu görevi yeterince yerine getirebilir.</p>
+            <h3>Ameliyat teknikleri</h3>
+            <p>Bademcik ameliyatlarında Thermal Welding ve Koblator cihazları kullanılabilir. Bu cihazlar ısı ve basınçla dokuyu kanamasız ayırır; ameliyat sonrası ağrı çoğu zaman hafif hissedilir veya hiç olmaz.</p>
+            <p>Her ameliyat çocuk ve ebeveyn için korkutucu olabilir. Ameliyatın nasıl ilerleyeceğini çocuğa önceden anlatmak, sürece hazırlanmasına yardımcı olur.</p>
+        </div>
+        <p class="small text-muted border-top pt-3 mt-4 mb-0">Bu içerik bilgilendirme amaçlıdır; tanı ve tedavi için mutlaka bir hekime başvurunuz.</p>
+    </article>
+</div>

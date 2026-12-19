@@ -1,0 +1,88 @@
+@{
+    bool isLoggedIn = Context.Session.GetInt32("UserId").HasValue;
+    string? fullName = Context.Session.GetString("FullName");
+}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - HastaneRandevuSimulasyonu</title>
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/HastaneRandevuSimulasyonu.styles.css" asp-append-version="true" />
+</head>
+<body class="@(ViewData["BodyClass"] as string) d-flex flex-column min-vh-100 pb-5">
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom shadow-sm mb-3 py-1 sticky-top">
+            <div class="container-fluid">
+                <a class="navbar-brand d-flex align-items-center py-0 me-4" asp-area="" asp-controller="Home" asp-action="Index">
+                    <img src="~/images/logo.png" asp-append-version="true" alt="Hastane Randevu Sistemi Logo" style="height: 56px; width: auto; max-width: 240px; object-fit: contain;" />
+                </a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar"
+                        aria-expanded="false" aria-label="Menüyü Aç/Kapat">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="mainNavbar">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0 gap-lg-2">
+                        <li class="nav-item">
+                            <a class="nav-link fw-semibold text-dark" asp-area="" asp-controller="Home" asp-action="Index">Anasayfa</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link fw-semibold text-dark" asp-area="" asp-controller="Home" asp-action="Kurumsal">Kurumsal</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link fw-semibold text-dark" asp-area="" asp-controller="Home" asp-action="TibbiBirimler">Tıbbi Birimler</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link fw-semibold text-primary" asp-area="" asp-controller="Dashboard" asp-action="Index">Randevu Al</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link fw-semibold text-dark" asp-area="" asp-controller="Home" asp-action="SaglikRehberi">Sağlık Rehberi</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link fw-semibold text-dark" asp-area="" asp-controller="Home" asp-action="HaberlerVeDuyurular">Haberler &amp; Duyurular</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link fw-semibold text-dark" asp-area="" asp-controller="Home" asp-action="IletisimVeUlasim">İletişim ve Ulaşım</a>
+                        </li>
+                    </ul>
+
+                    <div class="d-flex align-items-center gap-2">
+                        @if (isLoggedIn)
+                        {
+                            <span class="badge bg-light text-dark border">@fullName</span>
+                            <a class="btn btn-outline-danger btn-sm" asp-area="" asp-controller="Account" asp-action="Logout">Çıkış Yap</a>
+                        }
+                        else
+                        {
+                            <a class="btn btn-outline-primary btn-sm" asp-area="" asp-controller="Account" asp-action="Login">Giriş Yap</a>
+                            <a class="btn btn-primary btn-sm" asp-area="" asp-controller="Account" asp-action="Register">Üye Ol</a>
+                        }
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container-fluid flex-grow-1">
+        <main role="main" class="pb-5">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="py-3 text-white shadow-sm" style="position: fixed; bottom: 0; left: 0; right: 0; z-index: 1030; background: linear-gradient(90deg, #1e88e5 0%, #42a5f5 100%);">
+        <div class="container-fluid text-center">
+            <span>© 2026 Hastane Randevu Sistemi - Tüm Hakları Saklıdır. (Copyright)</span>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

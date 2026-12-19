@@ -1,0 +1,50 @@
+@{
+    ViewData["Title"] = "Osteoporoz (Kemik Erimesi) Belirti Vermeden Sinsice İlerliyor!";
+    int okumaDakika = 2;
+}
+
+<div class="container py-4" style="max-width: 1140px;">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+        <a asp-controller="Home" asp-action="SaglikRehberi" class="btn btn-outline-secondary btn-sm">← Sağlık Rehberi'ne Dön</a>
+        <span class="badge bg-primary px-3 py-2">Sağlık Rehberi • Kemik Sağlığı</span>
+    </div>
+
+    <div class="rounded-4 overflow-hidden shadow-sm mb-4">
+        <img src="/images/saglik-rehberi/osteoporoz.jpg" alt="" class="w-100 d-block" style="aspect-ratio: 16 / 9; object-fit: cover;" />
+    </div>
+
+    <article class="bg-white rounded-4 shadow-sm p-4 p-md-5">
+        <div class="d-flex align-items-center gap-2 text-muted small mb-2">
+            <img src="/images/kurumsal/saat.svg" alt="" width="18" height="18" />
+            <span>@okumaDakika dk okuma</span>
+        </div>
+        <h1 class="fw-bold h2 mb-3">Osteoporoz (Kemik Erimesi) Belirti Vermeden Sinsice İlerliyor!</h1>
+        <p class="lead text-secondary">Kemik erimesi belirti vermeden ilerleyebilir. Erken tanı ve doğru yaşam alışkanlıklarıyla büyük ölçüde kontrol altına alınabilir.</p>
+        <hr class="my-4" />
+        <div class="rehber-metin">
+            <p>Osteoporoz, kemik dokusunun yoğunluğunun azalması ve yapısının bozulmasıyla karakterize, kırılma riskini artıran sistemik bir hastalıktır. Kemiğin içindeki küçük boşluklar genişleyerek kemik süngerimsi bir hale gelir ve direnci azalır.</p>
+            <h3>Belirti vermeden ilerler</h3>
+            <p>Hastalık çoğu zaman ilk kırık oluşana kadar fark edilmez. Omurgadaki kırıklar sırt ağrısına, kamburluğa ve boy kısalmasına yol açabilir. Kalça kırıkları ise çoğu zaman cerrahi müdahale gerektirir. Erken teşhis edildiğinde hastalık büyük oranda kontrol altına alınabilir; yaşam tarzı değişiklikleri ve uygun ilaç tedavisiyle kemik kaybı yavaşlatılabilir.</p>
+            <h3>Tanı nasıl konur?</h3>
+            <p>Tanıda kemik mineral yoğunluğunun ölçümü esas alınır. Kemik dansitometrisi olarak bilinen bu ölçüm kısa sürer, ağrısızdır ve kullanılan radyasyon miktarı bir akciğer filminin onda biri kadardır. Sonuçlar, kişinin değerlerinin 25 yaşındaki genç bir kadının değerleriyle karşılaştırılmasına dayanır.</p>
+            <p>Ölçüm öncesinde 24 saat boyunca kalsiyum açısından zengin besinlerden kaçınmak gerekir. Son bir hafta içinde kontrast madde kullanıldıysa doktora bilgi verilmelidir.</p>
+            <h3>Kimlere önerilir?</h3>
+            <ul>
+                <li>65 yaş üstü kadınlar</li>
+                <li>Menopoza erken girenler ve menopoz sonrası hormon kullanmayanlar</li>
+                <li>Basit kazalarda sık kemik kırığı yaşayanlar</li>
+                <li>Ailesinde kalça veya omurga kırığı olanlar</li>
+                <li>Kemik kaybına yol açan ilaç kullananlar</li>
+                <li>Beslenmesinde kalsiyum yetersizliği olanlar</li>
+                <li>Aşırı alkol, kahve veya sigara tüketenler</li>
+                <li>Düşük testosteron düzeyi olan erkekler</li>
+            </ul>
+            <h3>Korunma ve tedavi</h3>
+            <p>Tedavinin temelinde beslenme ve yaşam tarzı yer alır. Günlük 800–1200 mg kalsiyum alınmalı, güneş ışığı ve diyetle yeterli D vitamini sağlanmalıdır. Her gün en az 30 dakika düzenli fiziksel aktivite yapılmalı, sigara ve aşırı alkolden uzak durulmalıdır. Doktorun önerdiği ilaç tedavisine düzenli devam etmek kemik erimesini yavaşlatır.</p>
+            <p>Düşmeler kırık riskini artırdığı için denge, kas güçlendirme ve postür egzersizleri yapılmalıdır. Ev ve iş yerinde ayağa takılacak kablolar bulunmamalı; merdiven, duş ve klozet kenarlarına tutamaklar yerleştirilmelidir.</p>
+            <h3>Ölçüm ne sıklıkla yapılmalı?</h3>
+            <p>Menopozda yüksek riskli hastalarda ölçüm 1 yılda bir, düşük riskli hastalarda 2 yılda bir önerilebilir. Sıklığı, hastalığın seyrine ve uygulanan tedaviye göre hekim belirler.</p>
+        </div>
+        <p class="small text-muted border-top pt-3 mt-4 mb-0">Bu içerik bilgilendirme amaçlıdır; tanı ve tedavi için mutlaka bir hekime başvurunuz.</p>
+    </article>
+</div>

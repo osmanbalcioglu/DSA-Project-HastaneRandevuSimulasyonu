@@ -1,0 +1,41 @@
+@{
+    ViewData["Title"] = "Embriyo Dondurma Nedir?";
+    int okumaDakika = 2;
+}
+
+<div class="container py-4" style="max-width: 1140px;">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+        <a asp-controller="Home" asp-action="SaglikRehberi" class="btn btn-outline-secondary btn-sm">← Sağlık Rehberi'ne Dön</a>
+        <span class="badge bg-primary px-3 py-2">Sağlık Rehberi • Üreme Sağlığı</span>
+    </div>
+
+    <div class="rounded-4 overflow-hidden shadow-sm mb-4">
+        <img src="/images/saglik-rehberi/embriyo-dondurma.jpg" alt="" class="w-100 d-block" style="aspect-ratio: 16 / 9; object-fit: cover;" />
+    </div>
+
+    <article class="bg-white rounded-4 shadow-sm p-4 p-md-5">
+        <div class="d-flex align-items-center gap-2 text-muted small mb-2">
+            <img src="/images/kurumsal/saat.svg" alt="" width="18" height="18" />
+            <span>@okumaDakika dk okuma</span>
+        </div>
+        <h1 class="fw-bold h2 mb-3">Embriyo Dondurma Nedir?</h1>
+        <p class="lead text-secondary">Vitrifikasyon yöntemiyle kaliteli embriyoların uzun yıllar güvenle saklanması ve transfer öncesi hazırlık süreci.</p>
+        <hr class="my-4" />
+        <div class="rehber-metin">
+            <p>Tüp bebek tedavilerinde en önemli teknolojik gelişmelerden biri embriyo dondurma (kriyoprezervasyon) işlemidir. Vitrifikasyon adı verilen yüksek hızlı dondurma tekniği sayesinde kaliteli embriyolar hücresel yapısı korunarak uzun yıllar saklanabilir.</p>
+            <h3>Nasıl yapılır?</h3>
+            <ul>
+                <li>Gelişim takibi: Embriyolar 3. veya 5. gün (blastosist) aşamasına kadar izlenir.</li>
+                <li>Vitrifikasyon: Embriyodaki su çıkarılır, koruyucu maddeler yüklenir ve ani olarak dondurulur.</li>
+                <li>Güvenli saklama: Embriyolar kodlanmış tüpler içinde -196 °C sıvı azot tanklarında saklanır.</li>
+            </ul>
+            <h3>Dikkat edilmesi gerekenler</h3>
+            <p>Yasal süreçler: Türkiye’deki mevzuata göre dondurulan embriyolar 1 yıl saklanır. Saklama süresinin uzatılması için eşlerin her yıl yazılı onay vermesi gerekir; yıllık onay işlemleri aksatılmamalıdır.</p>
+            <p>Hazırlık ve ilaçlar: Dondurulmuş embriyo transferinden önce rahim zarını kalınlaştırmak için reçete edilen östrojen ve progesteron takviyeleri tam saatinde kullanılmalıdır. Doktor kontrolü dışında doz değiştirilmemeli, tedavi aniden bırakılmamalıdır.</p>
+            <p>Yaşam tarzı: Transfer öncesinde dengeli beslenmek, folik asit takviyesine devam etmek ve stresi azaltan aktivitelere yönelmek önerilir. Sigara, alkol, aşırı kafein ve kontrolsüz bitkisel takviyelerden uzak durulmalıdır.</p>
+            <h3>Sıkça sorulan sorular</h3>
+            <p>Dondurma ve çözme işleminde embriyolar zarar görür mü? Vitrifikasyon yöntemiyle embriyoların canlı kalma oranı yüzde 95’in üzerindedir. Embriyolar ne kadar saklanabilir? Teknik olarak uzun yıllar saklanabilir. Türkiye’de yasal onay yenilendiği sürece 5 yıla kadar saklanabilir; 5 yılı aşan durumlarda Sağlık Bakanlığı izni gerekir. Dondurulmuş embriyolardan doğan bebeklerde risk var mıdır? Geniş kapsamlı araştırmalar, taze transferden doğanlarla doğum kusuru veya gelişimsel risk açısından fark olmadığını göstermektedir.</p>
+        </div>
+        <p class="small text-muted border-top pt-3 mt-4 mb-0">Bu içerik bilgilendirme amaçlıdır; tanı ve tedavi için mutlaka bir hekime başvurunuz.</p>
+    </article>
+</div>

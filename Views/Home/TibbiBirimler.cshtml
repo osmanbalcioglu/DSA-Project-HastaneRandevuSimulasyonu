@@ -1,0 +1,87 @@
+@model IReadOnlyList<HastaneRandevuSimulasyonu.Models.MedicalUnit>
+@{
+    ViewData["Title"] = "Bölümlerimiz";
+}
+
+<div class="container py-4">
+    <div class="text-center mb-4">
+        <h2 class="fw-bold mb-1">Bölümlerimiz</h2>
+        <p class="text-muted mb-0">Hayatın her döneminde, ihtiyacınız olan tüm branşlarda yanınızdayız.</p>
+    </div>
+
+    <div class="row g-2 align-items-center mb-4">
+        <div class="col-md-7 col-lg-6">
+            <input type="search" id="unitSearch" class="form-control form-control-lg" placeholder="Bölüm veya hizmet ara (örn. Kardiyoloji)" autocomplete="off" />
+        </div>
+        <div class="col-md-5 col-lg-6 d-flex justify-content-md-end align-items-center gap-3">
+            <button type="button" id="sortBtn" class="btn btn-outline-secondary">Z → A Sırala</button>
+            <span class="text-muted small"><span id="unitCount">@Model.Count</span> bölüm listeleniyor</span>
+        </div>
+    </div>
+
+    <div id="unitGrid" class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3">
+        @foreach (var unit in Model)
+        {
+            <div class="col unit-item" data-name="@unit.Name">
+                <partial name="_BirimKart" model="unit" />
+            </div>
+        }
+    </div>
+
+    <div id="unitEmpty" class="alert alert-light border text-center mt-4 d-none">Aramanızla eşleşen bölüm bulunamadı.</div>
+</div>
+
+@section Scripts {
+    <script>
+        (function () {
+            var search = document.getElementById('unitSearch');
+            var grid = document.getElementById('unitGrid');
+            var countEl = document.getElementById('unitCount');
+            var sortBtn = document.getElementById('sortBtn');
+            var emptyEl = document.getElementById('unitEmpty');
+            var items = Array.prototype.slice.call(grid.querySelectorAll('.unit-item'));
+            var ascending = true;
+
+            function normalize(text) {
+                return (text || '').toLocaleLowerCase('tr-TR').trim();
+            }
+
+            items.forEach(function (item) {
+                var name = item.querySelector('.unit-name').textContent;
+                var summary = item.querySelector('.unit-summary').textContent;
+                item.dataset.search = normalize(name + ' ' + summary);
+            });
+
+            function applyFilter() {
+                var query = normalize(search.value);
+                var visible = 0;
+                items.forEach(function (item) {
+                    var match = query === '' || item.dataset.search.indexOf(query) !== -1;
+                    item.classList.toggle('d-none', !match);
+                    if (match) {
+                        visible++;
+                    }
+                });
+                countEl.textContent = visible;
+                emptyEl.classList.toggle('d-none', visible > 0);
+            }
+
+            function applySort() {
+                items.sort(function (a, b) {
+                    var result = a.dataset.name.localeCompare(b.dataset.name, 'tr');
+                    return ascending ? result : -result;
+                });
+                items.forEach(function (item) {
+                    grid.appendChild(item);
+                });
+                sortBtn.textContent = ascending ? 'Z → A Sırala' : 'A → Z Sırala';
+            }
+
+            search.addEventListener('input', applyFilter);
+            sortBtn.addEventListener('click', function () {
+                ascending = !ascending;
+                applySort();
+            });
+        })();
+    </script>
+}

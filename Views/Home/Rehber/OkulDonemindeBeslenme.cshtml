@@ -1,0 +1,43 @@
+@{
+    ViewData["Title"] = "Okul Döneminde Beslenme Başarıyı Etkiliyor!";
+    int okumaDakika = 2;
+}
+
+<div class="container py-4" style="max-width: 1140px;">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+        <a asp-controller="Home" asp-action="SaglikRehberi" class="btn btn-outline-secondary btn-sm">← Sağlık Rehberi'ne Dön</a>
+        <span class="badge bg-primary px-3 py-2">Sağlık Rehberi • Beslenme</span>
+    </div>
+
+    <div class="rounded-4 overflow-hidden shadow-sm mb-4">
+        <img src="/images/saglik-rehberi/okul-doneminde-beslenme.jpg" alt="" class="w-100 d-block" style="aspect-ratio: 16 / 9; object-fit: cover;" />
+    </div>
+
+    <article class="bg-white rounded-4 shadow-sm p-4 p-md-5">
+        <div class="d-flex align-items-center gap-2 text-muted small mb-2">
+            <img src="/images/kurumsal/saat.svg" alt="" width="18" height="18" />
+            <span>@okumaDakika dk okuma</span>
+        </div>
+        <h1 class="fw-bold h2 mb-3">Okul Döneminde Beslenme Başarıyı Etkiliyor!</h1>
+        <p class="lead text-secondary">Dengeli beslenme, okul çağındaki çocukların enerjisini, odaklanmasını ve öğrenme başarısını doğrudan etkiler.</p>
+        <hr class="my-4" />
+        <div class="rehber-metin">
+            <p>Sağlıklı, yeterli ve dengeli beslenme her yaş döneminde önemlidir. Okul çağındaki çocukların enerji ihtiyacı hayatın diğer dönemlerine göre daha fazladır ve beslenme yetersizlikleri en çok bu dönemde görülür. Araştırmalar, çocukların beslenme alışkanlıklarının okuldaki başarılarını etkilediğini göstermektedir.</p>
+            <h3>Güne kahvaltıyla başlayın</h3>
+            <p>Çocuğun yeterli ve dengeli beslenmesi için güne mutlaka kahvaltıyla başlanmalı, gün içinde sağlıklı atıştırmalıkların bulunduğu bir beslenme çantası hazırlanmalıdır.</p>
+            <h3>Beslenme çantasında neler olmalı?</h3>
+            <ul>
+                <li>Günde 1–2 porsiyon meyve: Elma ve portakal C vitamini ihtiyacını karşılayarak bağışıklığı güçlendirir. Kuru kayısı ve kuru üzüm kan şekeri dengesine yardımcı olur.</li>
+                <li>Fındık, ceviz ve badem: Gerekli enerjiyi sağlar, odaklanmayı kolaylaştırır.</li>
+                <li>Süt ve süt ürünleri (yoğurt, peynir, kefir): Kas ve kemik gelişimi için protein ve kalsiyum sağlar. Son yıllardaki araştırmalar kefir tüketiminin alerji riskini azalttığını bildirmektedir.</li>
+                <li>Tam buğday veya çavdar ekmeğiyle hazırlanmış, yeşil yapraklı sebzeli tost ve sandviçler.</li>
+                <li>Tam buğday unu ve buğday rüşeymiyle yapılmış kek ve poğaçalar.</li>
+            </ul>
+            <h3>Kantin seçimleri</h3>
+            <p>Kantinde patates kızartması ve döner gibi yağlı besinler yerine evden götürülen tam tahıllı tost veya sandviçler daha uygun bir seçimdir.</p>
+            <h3>Su tüketimi</h3>
+            <p>Her okul çocuğu günde en az 1–1,5 litre su içmelidir. Renkli su şişeleri ve sevimli termoslar, çocuğun okulda su içmesini kolaylaştırabilir.</p>
+        </div>
+        <p class="small text-muted border-top pt-3 mt-4 mb-0">Bu içerik bilgilendirme amaçlıdır; tanı ve tedavi için mutlaka bir hekime başvurunuz.</p>
+    </article>
+</div>

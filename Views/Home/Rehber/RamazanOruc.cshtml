@@ -1,0 +1,51 @@
+@{
+    ViewData["Title"] = "Ramazan’da Sağlıklı Bir Oruç İçin 11 Altın Öneri";
+    int okumaDakika = 3;
+}
+
+<div class="container py-4" style="max-width: 1140px;">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+        <a asp-controller="Home" asp-action="SaglikRehberi" class="btn btn-outline-secondary btn-sm">← Sağlık Rehberi'ne Dön</a>
+        <span class="badge bg-primary px-3 py-2">Sağlık Rehberi • Beslenme</span>
+    </div>
+
+    <div class="rounded-4 overflow-hidden shadow-sm mb-4">
+        <img src="/images/saglik-rehberi/ramazan-oruc.jpg" alt="" class="w-100 d-block" style="aspect-ratio: 16 / 9; object-fit: cover;" />
+    </div>
+
+    <article class="bg-white rounded-4 shadow-sm p-4 p-md-5">
+        <div class="d-flex align-items-center gap-2 text-muted small mb-2">
+            <img src="/images/kurumsal/saat.svg" alt="" width="18" height="18" />
+            <span>@okumaDakika dk okuma</span>
+        </div>
+        <h1 class="fw-bold h2 mb-3">Ramazan’da Sağlıklı Bir Oruç İçin 11 Altın Öneri</h1>
+        <p class="lead text-secondary">Sahur ve iftar düzenini doğru kurmak, sıvı dengesini korumak ve sindirimi rahatlatmak için 11 pratik öneri.</p>
+        <hr class="my-4" />
+        <div class="rehber-metin">
+            <p>Ramazan’da oruç tutan herkesin beslenme ve sıvı dengesine dikkat etmesi önemlidir. Aşağıdaki öneriler genel bilgilendirme amaçlıdır; kronik hastalığı olan kişiler doktorlarına danışmalıdır.</p>
+            <h3>1. İftar ile sahur arasında yeterli su için</h3>
+            <p>Gün boyunca kaybedilen sıvıyı karşılamak için iftardan sahura 2–2,5 litre su hedeflenmelidir. Her saat başı 1–2 bardak su içmek kolaylık sağlar; suya limon, nane, tarçın veya karanfil eklenerek aromalandırılabilir.</p>
+            <h3>2. İftarda şerbetli tatlılara dikkat edin</h3>
+            <p>Şerbetli tatlılar yerine sütlü tatlılar veya meyve tatlıları tercih edilebilir. Meyveler kiloyla değil adet adet tüketilmelidir. Karpuz, kavun, üzüm, incir, hurma ve kuru kayısı tatlı ihtiyacını karşılayabilir.</p>
+            <h3>3. İftar sonrası kısa yürüyüşler yapın</h3>
+            <p>İftardan hemen sonra oturmak yerine kısa bir yürüyüş sindirime yardımcı olur ve kilo kontrolünü destekler. Dışarı çıkılamıyorsa evde hafif egzersizler yapılabilir.</p>
+            <h3>4. Bitki çaylarını tercih edin, diüretik çaylardan uzak durun</h3>
+            <p>Rezene, melisa, papatya ve bamya çiçeği gibi çaylar tercih edilebilir. Sinameki, kiraz sapı ve mısır püskülü içeren diüretik çaylar, ramazan ayında vücuttan fazla su kaybına yol açabileceği için kullanılmamalıdır.</p>
+            <h3>5. Çay ve kahveyi iftardan bir saat sonra için</h3>
+            <p>İftarda yemekle birlikte tüketilen çay ve kahve demir emilimini azaltır. Bu içeceklerin fazla tüketimi sıvı kaybını ve kabızlığı artırabileceğinden miktarı abartılmamalıdır.</p>
+            <h3>6. Kabızlığı önleyin</h3>
+            <p>Kuru baklagiller, kepekli tahıllar, sebzeler ve taze meyveler lif kaynağıdır. Ara öğünlerde ceviz, fındık ve badem gibi kuruyemişler tercih edilebilir. Keten tohumu, çörek otu ve chia tohumu yoğurt veya salatalara eklenebilir. Su tüketimi iftar ve sahur arasında ihmal edilmemelidir.</p>
+            <h3>7. Tokluk için yavaş yiyin</h3>
+            <p>Yemekler yavaş ve iyi çiğnenerek yenmelidir. İftara çorba ve salatayla başlamak, çorbadan sonra kısa bir ara verip ana yemeğe geçmek hem daha az yemeye hem de mide rahatsızlıklarını azaltmaya yardımcı olur.</p>
+            <h3>8. Sahura mutlaka kalkın</h3>
+            <p>Uzun süre aç kalmak kan şekerinin düşmesine, baş dönmesine, halsizliğe ve sürekli üşümeye yol açabilir. Sahurda kaliteli protein içeren bir öğün tercih edilmelidir. Sahurdan sonra hemen uyumak yerine en az yarım saat ayakta kalmak önerilir.</p>
+            <h3>9. Kızartma ve hamur işlerini azaltın</h3>
+            <p>Beyaz ekmek ve pirinç pilavı gibi yüksek glisemik indeksli gıdalar yerine bulgur pilavı, tam buğday ekmeği ve kepekli makarna tercih edilmelidir. Kızartma, hamur işi ve aşırı yağlı yiyecekler gece hazımsızlığını ve mide yanmalarını artırabilir.</p>
+            <h3>10. Öğün düzenini kurun</h3>
+            <p>Günün oruç tutulmayan bölümünde en az üç öğün tamamlanmalıdır. İftar ve sahur ana öğünler, iftardan sonra 1–1,5 saat aralıklarla iki ara öğün planlanabilir. Sahurda yalnızca su içerek niyetlenmek sağlıklı bir yöntem değildir.</p>
+            <h3>11. Maden suyu ve elektrolit kaybı</h3>
+            <p>Terlemeyle kaybedilen elektrolitleri yerine koymak için iftar ile sahur arasında 1–2 bardak maden suyu tüketilebilir. Maden suyuna limon sıkılabilir veya ayran ve kefire karıştırılabilir. Tansiyon hastalığı olanlar maden suyunu doktoruna danışmadan kullanmamalıdır.</p>
+        </div>
+        <p class="small text-muted border-top pt-3 mt-4 mb-0">Bu içerik bilgilendirme amaçlıdır; tanı ve tedavi için mutlaka bir hekime başvurunuz.</p>
+    </article>
+</div>

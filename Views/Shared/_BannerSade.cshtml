@@ -1,0 +1,21 @@
+@model HastaneRandevuSimulasyonu.Models.BannerModel
+<div class="banner-sade">
+    <div class="banner-icerik-sade">
+        @if (!string.IsNullOrEmpty(Model.Etiket))
+        {
+            <span class="banner-etiket">@Model.Etiket</span>
+        }
+        <h1 class="banner-baslik">@Model.Baslik</h1>
+        <p class="banner-alt">@Model.AltBaslik</p>
+        <div class="d-flex flex-wrap gap-2">
+            <a href="@Model.BirincilUrl" class="btn btn-light px-4 fw-semibold shadow-sm">@Model.BirincilMetin</a>
+            @if (!string.IsNullOrEmpty(Model.IkincilMetin) && !string.IsNullOrEmpty(Model.IkincilUrl))
+            {
+                <a href="@Model.IkincilUrl" class="btn btn-outline-light px-4 fw-semibold">@Model.IkincilMetin</a>
+            }
+        </div>
+    </div>
+    <svg class="banner-ritim" viewBox="0 0 600 60" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 30H170L190 8L215 52L238 30H600" fill="none" stroke="#FF6B1A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+</div>

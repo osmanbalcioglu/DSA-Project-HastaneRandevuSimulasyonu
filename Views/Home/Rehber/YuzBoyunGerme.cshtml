@@ -1,0 +1,49 @@
+@{
+    ViewData["Title"] = "Yüz ve Boyun Germe";
+    int okumaDakika = 2;
+}
+
+<div class="container py-4" style="max-width: 1140px;">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+        <a asp-controller="Home" asp-action="SaglikRehberi" class="btn btn-outline-secondary btn-sm">← Sağlık Rehberi'ne Dön</a>
+        <span class="badge bg-primary px-3 py-2">Sağlık Rehberi • Estetik Cerrahi</span>
+    </div>
+
+    <div class="rounded-4 overflow-hidden shadow-sm mb-4">
+        <img src="/images/saglik-rehberi/yuz-boyun-germe.jpg" alt="" class="w-100 d-block" style="aspect-ratio: 16 / 9; object-fit: cover;" />
+    </div>
+
+    <article class="bg-white rounded-4 shadow-sm p-4 p-md-5">
+        <div class="d-flex align-items-center gap-2 text-muted small mb-2">
+            <img src="/images/kurumsal/saat.svg" alt="" width="18" height="18" />
+            <span>@okumaDakika dk okuma</span>
+        </div>
+        <h1 class="fw-bold h2 mb-3">Yüz ve Boyun Germe</h1>
+        <p class="lead text-secondary">Yüz ve boyundaki sarkma ile derin çizgilere yönelik, cildin altındaki SMAS dokusunu da yeniden konumlandıran kapsamlı bir estetik operasyon.</p>
+        <hr class="my-4" />
+        <div class="rehber-metin">
+            <p>Yüz ve boyun germe; zaman, yer çekimi, güneş ve genetik faktörlerle oluşan orta ve alt yüz sarkmasını, derin kırışıklıkları ve hacim kayıplarını gidermek amacıyla yapılan kapsamlı bir estetik cerrahi operasyonudur. Yalnızca cilt değil, cildin altındaki kas ve taşıyıcı dokular (SMAS) da yeniden şekillendirilerek doğal ve kalıcı bir gençleşme sağlanır.</p>
+            <h3>Ameliyat hakkında kısa bilgiler</h3>
+            <ul>
+                <li>Yüz ovalinin belirginleşmesi, sarkmış yanak ve gıdı dokusunun toparlanması, boyun çizgilerinin giderilmesi</li>
+                <li>Süre: Kapsama göre ortalama 3–5 saat</li>
+                <li>Genel anestezi altında uygulanır; genellikle bir gece yatış önerilir</li>
+                <li>İlk 7–10 günde sosyal hayata kademeli dönüş başlar; tam sonuç 3–6 ayda oturur</li>
+            </ul>
+            <h3>Kimlere uygulanır?</h3>
+            <p>Genel sağlık durumu uygun, gerçekçi beklentileri olan yetişkin kadın ve erkekler için uygulanabilir. Özellikle 35–40 yaş üzerinde yüz ve boyunda sarkma ve gevşeme başlayanlar, çene hattı netliğini kaybedenler, boyunda hindi boynu görünümü oluşanlar ve ciddi kilo kaybı sonrası cilt sarkması yaşayanlar tercih edebilir.</p>
+            <h3>Ameliyat nasıl yapılır?</h3>
+            <p>Kesiler genellikle şakak bölgesindeki saçlı deriden başlar; kulak önü doğal kıvrımını takip ederek kulak arkasına uzanır. Derin katmanlar (SMAS) yukarı ve geriye taşınarak sabitlenir. Boyun kasları sıkılaştırılır, gerekirse gıdı bölgesindeki fazla yağ liposuction ile alınır. Fazla cilt çıkarılır ve kesiler ince dikişlerle kapatılır.</p>
+            <h3>Ameliyat öncesi hazırlık</h3>
+            <ul>
+                <li>Sigara ve alkol, ameliyattan en az 2–3 hafta önce bırakılmalıdır.</li>
+                <li>Kan sulandırıcı ilaçlar ve bazı takviyeler, cerrahın bilgisi dahilinde en az 2 hafta önce kesilmelidir.</li>
+                <li>Rutin kan tahlilleri, anestezi değerlendirmesi ve gerekiyorsa EKG tamamlanmalıdır.</li>
+                <li>Ameliyat gününde önden düğmeli rahat giysiler tercih edilmeli; ameliyattan önceki gece saat 24.00’ten sonra yiyecek ve içecek alınmamalıdır.</li>
+            </ul>
+            <h3>Sıkça sorulan sorular</h3>
+            <p>İz kalır mı? Kesiler doğal kıvrımların içine gizlendiği için zamanla soluklaşır ve dışarıdan fark edilmesi güçleşir. İyileşme ne kadar sürer? İlk günlerde hafif şişlik ve morluk normaldir; dikişler genellikle 7–10. günde alınır ve çoğu hasta 2 hafta içinde hafif işlerine döner. Etkisi ne kadar sürer? Ortalama 10–15 yıl sürebilir. Yaşlanma süreci durmaz, ancak hasta akranlarına göre daha genç görünmeye devam eder.</p>
+        </div>
+        <p class="small text-muted border-top pt-3 mt-4 mb-0">Bu içerik bilgilendirme amaçlıdır; tanı ve tedavi için mutlaka bir hekime başvurunuz.</p>
+    </article>
+</div>

@@ -1,0 +1,159 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+}
+
+.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
+  color: var(--bs-secondary-color);
+  text-align: end;
+}
+
+.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
+  text-align: start;
+}
+
+/* Bölüm kartları (anasayfa ve Tıbbi Birimler sayfası ortak) */
+.birim-kart { border-radius: 1rem !important; transition: transform 0.18s ease, box-shadow 0.18s ease; }
+@media (hover: hover) {
+  .birim-kart:hover { transform: translateY(-3px); box-shadow: 0 0.75rem 1.5rem rgba(15, 23, 42, 0.10) !important; }
+}
+.birim-ikon { width: 56px; height: 56px; border-radius: 0.9rem; background-color: #e6f4f5; display: flex; align-items: center; justify-content: center; }
+
+/* Sayfa üst banner'ı (anasayfa, İletişim, Kurumsal ortak) */
+.banner-kapak { position: relative; overflow: hidden; height: 320px; background-color: #14197a; }
+.banner-gorsel { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.banner-ortu { position: absolute; inset: 0; display: flex; align-items: center; background: linear-gradient(90deg, rgba(10, 18, 40, 0.90) 0%, rgba(10, 18, 40, 0.60) 42%, rgba(10, 18, 40, 0.05) 100%); }
+.banner-icerik { padding: 2.25rem; max-width: 600px; color: #ffffff; }
+.banner-etiket { display: inline-block; padding: 0.3rem 0.85rem; margin-bottom: 0.9rem; border-radius: 50rem; border: 1px solid rgba(255, 255, 255, 0.3); background-color: rgba(255, 255, 255, 0.12); font-size: 0.8rem; letter-spacing: 0.02em; }
+.banner-baslik { font-weight: 800; font-size: clamp(1.6rem, 3vw, 2.6rem); line-height: 1.15; margin-bottom: 0.6rem; }
+.banner-alt { font-size: 1.05rem; line-height: 1.6; opacity: 0.92; margin-bottom: 1.25rem; }
+@media (max-width: 575.98px) {
+  .banner-kapak { height: 340px; }
+  .banner-icerik { padding: 1.5rem; }
+}
+
+/* Ana sayfa banner'ı: bina fotoğrafı sağda, sol kenar koyu lacivert katmanla kapanır */
+.banner-gorsel-sag { left: auto; width: 56%; object-position: center 35%; }
+.banner-ortu-foto { background: linear-gradient(90deg, rgba(12, 18, 56, 1) 0%, rgba(12, 18, 56, 0.96) 40%, rgba(12, 18, 56, 0.35) 52%, rgba(12, 18, 56, 0) 64%); }
+@media (max-width: 575.98px) {
+  .banner-gorsel-sag { width: 100%; opacity: 0.3; }
+}
+
+/* Fotoğraflı banner: daha büyük boy ve kalp atışı çizgisi */
+.banner-kapak-buyuk { height: 360px; }
+.banner-ritim { position: absolute; left: 2.25rem; bottom: 0.75rem; width: 46%; height: 56px; pointer-events: none; opacity: 0.9; }
+@media (max-width: 575.98px) {
+  .banner-kapak-buyuk { height: 380px; }
+  .banner-ritim { display: none; }
+}
+
+/* Sağlık Rehberi kartları */
+.rehber-kart { border-radius: 1rem !important; transition: transform 0.18s ease, box-shadow 0.18s ease; }
+@media (hover: hover) {
+  .rehber-kart:hover { transform: translateY(-3px); box-shadow: 0 0.75rem 1.5rem rgba(15, 23, 42, 0.12) !important; }
+}
+.rehber-gorsel { position: relative; height: 200px; background: linear-gradient(135deg, #1976d2 0%, #42a5f5 100%); }
+.rehber-gorsel img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.rehber-kategori { position: absolute; left: 14px; bottom: 14px; background: #ffffff; color: #14197a; font-size: 0.75rem; font-weight: 700; padding: 0.3rem 0.75rem; border-radius: 50rem; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12); }
+
+/* Nasıl Randevu Alırım? bölümü: açık pembe zemin ve gölgeli beyaz kart */
+.randevu-band { background: linear-gradient(180deg, #fff1f5 0%, #ffe1ea 100%); }
+.randevu-kart { background-color: #ffffff; border-radius: 1.25rem; box-shadow: 0 1rem 2.5rem rgba(20, 25, 122, 0.12); padding: 2.5rem 1.5rem; }
+
+/* Sağlık Rehberi makale metni */
+.rehber-metin p, .rehber-metin li { font-size: 1.02rem; line-height: 1.85; color: #2b3445; }
+.rehber-metin h3 { font-size: 1.2rem; font-weight: 700; margin-top: 1.9rem; margin-bottom: 0.6rem; color: #0b2a5b; }
+.rehber-metin ul { padding-left: 1.2rem; margin-bottom: 1rem; }
+.rehber-metin li { margin-bottom: 0.45rem; }
+
+/* Sade banner: fotoğrafsız, içerikle aynı genişlikte (Haberler ve Sağlık Rehberi sayfaları) */
+.banner-sade { position: relative; overflow: hidden; background: linear-gradient(135deg, #0e1442 0%, #14197a 100%); color: #ffffff; border-radius: 1.25rem; padding: 2.25rem 2.5rem 3.25rem; box-shadow: 0 1rem 2.5rem rgba(20, 25, 122, 0.18); }
+.banner-sade .banner-icerik-sade { max-width: 640px; }
+.banner-sade .banner-baslik { font-size: clamp(1.5rem, 2.6vw, 2.1rem); margin-bottom: 0.5rem; }
+.banner-sade .banner-alt { margin-bottom: 1.25rem; }
+.banner-sade .banner-ritim { position: absolute; left: 2.5rem; right: 2.5rem; bottom: 0.9rem; width: auto; height: 44px; opacity: 0.85; }
+@media (max-width: 575.98px) {
+  .banner-sade { padding: 1.5rem 1.25rem 3rem; }
+  .banner-sade .banner-ritim { left: 1.25rem; right: 1.25rem; }
+}
+
+/* Randevu sayfaları (giriş, kayıt, panel): yumuşak pembe-mavi-gri zemin */
+body.randevu-arka { background: linear-gradient(180deg, #fff1f5 0%, #eef6fc 55%, #eef0f4 100%); min-height: 100vh; }
+
+/* ===== Randevu paneli (v2): sekmeli, rol bazlı, yumuşak trend tasarımı ===== */
+.dash-hero { background: linear-gradient(120deg, #1b2a6b 0%, #3567b0 52%, #f2c4d4 135%); color: #fff; border-radius: 1.5rem; padding: 2rem 2.25rem; box-shadow: 0 1.2rem 2.5rem rgba(27, 42, 107, .18); }
+.dash-pill { display: inline-block; background: rgba(255, 255, 255, .18); border: 1px solid rgba(255, 255, 255, .35); border-radius: 999px; padding: .25rem .9rem; font-size: .85rem; }
+.dash-title { font-weight: 800; letter-spacing: -.01em; }
+.dash-sub { opacity: .92; }
+.kpi-tile { background: rgba(255, 255, 255, .95); color: #1b2a6b; border-radius: 1.1rem; padding: 1rem 1.1rem; border-left: 5px solid #3567b0; box-shadow: 0 .5rem 1.2rem rgba(0, 0, 0, .08); }
+.kpi-tile.kpi-pink { border-left-color: #e0799b; }
+.kpi-tile.kpi-teal { border-left-color: #2a9d9a; }
+.kpi-tile.kpi-gold { border-left-color: #e0a22b; }
+.kpi-label { font-size: .82rem; color: #5b6b8a; }
+.kpi-value { font-size: 1.6rem; font-weight: 800; }
+.dash-tabs .nav-link { border-radius: 999px; background: rgba(255, 255, 255, .8); color: #1b2a6b; font-weight: 600; border: 1px solid rgba(27, 42, 107, .12); padding: .5rem 1rem; }
+.dash-tabs .nav-link.active { background: linear-gradient(120deg, #1b2a6b, #3567b0); color: #fff; border-color: transparent; }
+.dash-card { background: #fff; border-radius: 1.25rem; padding: 1.25rem 1.35rem; box-shadow: 0 .6rem 1.6rem rgba(27, 42, 107, .08); border: 1px solid rgba(27, 42, 107, .06); }
+.dash-card-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .5rem; margin-bottom: .9rem; }
+.complexity-badge { font-size: .74rem; background: #eef3fb; color: #3567b0; border-radius: 999px; padding: .2rem .6rem; font-weight: 600; }
+.next-appt { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.next-date { font-weight: 700; color: #1b2a6b; }
+.next-time { font-size: 2.2rem; font-weight: 800; color: #e0799b; line-height: 1; }
+.timeline { position: relative; padding-left: 1.4rem; }
+.timeline::before { content: ""; position: absolute; left: .42rem; top: .4rem; bottom: .4rem; width: 2px; background: linear-gradient(#3567b0, #f2c4d4); }
+.timeline-item { position: relative; padding: 0 0 1rem 0; }
+.timeline-dot { position: absolute; left: -1.2rem; top: .35rem; width: 12px; height: 12px; border-radius: 50%; background: #3567b0; box-shadow: 0 0 0 4px #e8effa; }
+.today-list { list-style: none; padding: 0; margin: 0; }
+.today-list li { display: flex; gap: .75rem; padding: .55rem 0; border-bottom: 1px dashed #dfe6f2; }
+.today-time { font-weight: 700; color: #e0799b; min-width: 3.2rem; }
+.queue-list li { padding: .35rem 0; }
+.load-row { margin-bottom: .75rem; }
+.load-bar { height: 8px; background: #eef1f6; border-radius: 999px; }
+.load-bar .progress-bar { background: linear-gradient(90deg, #3567b0, #e0799b); border-radius: 999px; }
+.slot-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: .6rem; }
+.slot-chip { border: 1px solid #cfdcf0; background: #f7fafe; border-radius: 1rem; padding: .6rem .5rem; display: flex; flex-direction: column; align-items: center; transition: transform .15s, box-shadow .15s; }
+.slot-chip:hover { transform: translateY(-2px); box-shadow: 0 .5rem 1rem rgba(53, 103, 176, .18); }
+.slot-chip span { font-size: .78rem; color: #5b6b8a; }
+.slot-chip strong { color: #1b2a6b; font-size: 1.05rem; }
+.suggest-list { margin-top: .4rem; display: flex; flex-direction: column; gap: .35rem; }
+.suggest-item { text-align: left; border: 1px solid #e3e9f4; background: #fff; border-radius: .8rem; padding: .45rem .75rem; display: flex; justify-content: space-between; gap: .75rem; }
+.suggest-item:hover { background: #f3f7fd; }
+.suggest-item span { color: #5b6b8a; font-size: .85rem; }
+.algo-card { border-top: 4px solid #3567b0; }
+@media (hover: hover) { .dash-card:hover { box-shadow: 0 .9rem 2rem rgba(27, 42, 107, .12); } }
+@media (max-width: 575.98px) { .dash-hero { padding: 1.4rem; border-radius: 1.1rem; } .next-time { font-size: 1.7rem; } }
+
+/* ===== Giriş ve kayıt sayfaları ===== */
+.auth-card { border: 0; border-radius: 1.4rem; overflow: hidden; box-shadow: 0 1.2rem 2.4rem rgba(27, 42, 107, .14); }
+.auth-head { background: linear-gradient(120deg, #1b2a6b 0%, #3567b0 60%, #f2c4d4 135%); color: #fff; padding: 1.4rem 1.6rem; }
+.auth-head h4 { margin: 0; font-weight: 800; }
+.auth-head p { margin: .25rem 0 0; opacity: .92; font-size: .93rem; }
+.auth-body { padding: 1.6rem; background: #fff; }
+.auth-body .form-control, .auth-body .form-select { border-radius: .9rem; padding: .6rem .9rem; }
+.auth-body .btn-primary, .auth-body .btn-success { border-radius: 999px; padding: .65rem; font-weight: 700; }
+.pass-meter { height: 6px; border-radius: 999px; background: #eef1f6; overflow: hidden; }
+.pass-meter .progress-bar { transition: width .25s; border-radius: 999px; }
+
+.rule-box { background: #f7f9fd; border: 1px dashed #cfdcf0; border-radius: 1rem; padding: .9rem 1rem; font-size: .9rem; color: #1b2a6b; }
+
+/* Hastane krokisi ve rota özeti */
+.route-summary { display: flex; gap: 2rem; flex-wrap: wrap; background: #f7f9fd; border-radius: 1rem; padding: 1rem 1.2rem; }
+.kroki-wrap svg { width: 100%; height: auto; background: #f7fafe; border-radius: 1rem; }

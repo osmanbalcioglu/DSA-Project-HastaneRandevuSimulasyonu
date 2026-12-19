@@ -1,0 +1,68 @@
+@model HastaneRandevuSimulasyonu.Models.MedicalUnit
+@{
+    ViewData["Title"] = Model.Name;
+    bool isLoggedIn = Context.Session.GetInt32("UserId").HasValue;
+    bool hasSections = Model.Sections.Count > 0;
+}
+
+<div class="container py-4">
+    <nav aria-label="breadcrumb" class="mb-3">
+        <ol class="breadcrumb small mb-0">
+            <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Anasayfa</a></li>
+            <li class="breadcrumb-item"><a asp-controller="Home" asp-action="TibbiBirimler">Bölümlerimiz</a></li>
+            <li class="breadcrumb-item active" aria-current="page">@Model.Name</li>
+        </ol>
+    </nav>
+
+    <div class="p-4 p-md-5 mb-4 rounded-3 border" style="background: linear-gradient(135deg, #f4f8fc 0%, #e9f2fa 60%, #e7f6f4 100%);">
+        <div class="d-flex align-items-center gap-3 mb-3">
+            <img src="/images/bolumler/@(Model.Slug).svg" alt="" width="64" height="64" class="flex-shrink-0 bg-white rounded-circle p-2 shadow-sm" />
+            <h1 class="fw-bold h2 mb-0">@Model.Name</h1>
+        </div>
+        <p class="lead text-secondary mb-4">@Model.Summary</p>
+        <div class="d-flex flex-wrap gap-2">
+            @if (isLoggedIn)
+            {
+                <a asp-controller="Dashboard" asp-action="Index" class="btn btn-primary">Randevu Al</a>
+            }
+            else
+            {
+                <a asp-controller="Account" asp-action="Login" class="btn btn-primary">Randevu almak için giriş yap</a>
+            }
+            <a asp-controller="Home" asp-action="TibbiBirimler" class="btn btn-outline-secondary">Tüm bölümler</a>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        @if (hasSections)
+        {
+            <aside class="col-lg-3">
+                <div class="card border-0 shadow-sm sticky-lg-top" style="top: 1rem;">
+                    <div class="card-body">
+                        <h6 class="fw-bold text-uppercase text-muted small mb-3">Bu sayfada</h6>
+                        <ol class="list-unstyled mb-0 small">
+                            @for (int i = 0; i < Model.Sections.Count; i++)
+                            {
+                                <li class="mb-2"><a href="#bolum-@i" class="text-decoration-none">@(i + 1). @Model.Sections[i].Title</a></li>
+                            }
+                        </ol>
+                    </div>
+                </div>
+            </aside>
+        }
+
+        <div class="@(hasSections ? "col-lg-9" : "col-12")">
+            @for (int i = 0; i < Model.Sections.Count; i++)
+            {
+                <section id="bolum-@i" class="mb-4 pb-3 border-bottom">
+                    <h3 class="h5 fw-bold">@Model.Sections[i].Title</h3>
+                    <p class="mb-0 text-secondary">@Model.Sections[i].Text</p>
+                </section>
+            }
+
+            <p class="small text-muted mt-4 mb-0">
+                Sitede yer alan içerikler yalnızca genel bilgilendirme amacı taşır. Şikâyetinizle ilgili değerlendirme, tanı ve tedavi için mutlaka bir doktora başvurunuz.
+            </p>
+        </div>
+    </div>
+</div>

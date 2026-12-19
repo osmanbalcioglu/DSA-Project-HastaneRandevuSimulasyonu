@@ -1,0 +1,194 @@
+@{ ViewData["BodyClass"] = "randevu-arka"; }
+@using HastaneRandevuSimulasyonu.Models
+@{
+    ViewData["Title"] = "Üye Ol";
+    var departments = ViewBag.Departments as List<Department> ?? new List<Department>();
+    var errors = ViewBag.Errors as List<string>;
+    int? selDept = ViewBag.SelectedDepartmentId as int?;
+    string selRole = ViewBag.SelectedRole as string ?? "Patient";
+}
+
+<div class="container py-4" style="max-width: 600px;">
+    <div class="card auth-card">
+        <div class="auth-head">
+            <h4>Yeni üyelik</h4>
+            <p>Hasta veya doktor olarak kayıt olabilirsiniz. Tüm alanlar zorunludur.</p>
+        </div>
+        <div class="auth-body">
+            @if (errors != null && errors.Count > 0)
+            {
+                <div class="alert alert-danger rounded-4">
+                    <strong>Lütfen aşağıdaki uyarıları kontrol edin:</strong>
+                    <ul class="mb-0 mt-2">
+                        @foreach (var e in errors)
+                        {
+                            <li>@e</li>
+                        }
+                    </ul>
+                </div>
+            }
+
+            <form asp-action="Register" method="post" class="row g-3">
+                <div class="col-12">
+                    <label class="form-label fw-semibold">Ad soyad</label>
+                    <input type="text" name="fullName" class="form-control" value="@ViewBag.FullName" required />
+                </div>
+
+                <div class="col-12">
+                    <label class="form-label fw-semibold">Kullanıcı adı</label>
+                    <input type="text" name="username" class="form-control" value="@ViewBag.Username" autocomplete="username" required />
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">Şifre</label>
+                    <div class="input-group">
+                        <input type="password" name="password" id="regPass" class="form-control" autocomplete="new-password" required />
+                        <button class="btn btn-outline-secondary" type="button" data-toggle-pass="regPass">Göster</button>
+                    </div>
+                    <div class="pass-meter mt-2"><div id="passMeter" class="progress-bar" style="width: 0%;"></div></div>
+                    <small id="passMeterText" class="text-muted"></small>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">Şifre (tekrar)</label>
+                    <div class="input-group">
+                        <input type="password" name="confirmPassword" id="regPassConfirm" class="form-control" autocomplete="new-password" required />
+                        <button class="btn btn-outline-secondary" type="button" data-toggle-pass="regPassConfirm">Göster</button>
+                    </div>
+                </div>
+
+                <div class="col-12">
+                    <small class="text-muted">Şifre en az 8 karakter olmalı; 1 büyük harf, 1 küçük harf, 1 rakam ve 1 özel işaret içermelidir.</small>
+                </div>
+
+                <div class="col-12">
+                    <label class="form-label fw-semibold">Rol</label>
+                    <select name="role" id="roleSelect" class="form-select" required>
+                        <option value="@UserRole.Patient" selected="@(selRole == "Patient")">Hasta</option>
+                        <option value="@UserRole.Doctor" selected="@(selRole == "Doctor")">Doktor</option>
+                    </select>
+                </div>
+
+                <div id="patientFields" class="row g-2 m-0 p-0">
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">TC kimlik no (11 hane)</label>
+                        <input type="text" name="identityNumber" id="tcInput" class="form-control" maxlength="11" inputmode="numeric" placeholder="11 haneli rakam" value="@ViewBag.IdentityNumber" />
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Telefon (11 hane)</label>
+                        <input type="text" name="phoneNumber" id="phoneInput" class="form-control" maxlength="11" inputmode="numeric" placeholder="05xxxxxxxxx" value="@ViewBag.PhoneNumber" />
+                    </div>
+                </div>
+
+                <div id="doctorFields" class="row g-2 m-0 p-0 d-none">
+                    <div class="col-md-7">
+                        <label class="form-label fw-semibold">Branş</label>
+                        <select name="departmentId" id="deptSelect" class="form-select">
+                            <option value="">Branş seçin...</option>
+                            @foreach (var d in departments)
+                            {
+                                <option value="@d.Id" selected="@(selDept == d.Id)">@d.Name (@d.LocationCode)</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="col-md-5">
+                        <label class="form-label fw-semibold">Oda numarası</label>
+                        <input type="text" name="roomCode" id="roomInput" class="form-control" placeholder="örn. D1 veya D-1" value="@ViewBag.RoomCode" />
+                        <small class="text-muted">D1, D-1, d1 ve d-1 aynı odadır.</small>
+                    </div>
+                </div>
+
+                <div class="col-12">
+                    <button type="submit" class="btn btn-success w-100">Kayıt ol</button>
+                </div>
+            </form>
+
+            <hr class="my-4" />
+            <div class="text-center">
+                <span>Zaten üye misiniz?</span>
+                <a asp-action="Login" class="fw-semibold">Giriş yap</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const roleSelect = document.getElementById('roleSelect');
+    const patientFields = document.getElementById('patientFields');
+    const doctorFields = document.getElementById('doctorFields');
+    const tcInput = document.getElementById('tcInput');
+    const phoneInput = document.getElementById('phoneInput');
+    const roomInput = document.getElementById('roomInput');
+    const passInput = document.getElementById('regPass');
+    const passMeter = document.getElementById('passMeter');
+    const passMeterText = document.getElementById('passMeterText');
+
+    // Seçilmeyen rolün alanları gizlenir ve zorunluluğu kaldırılır;
+    // görünen rolün alanları zorunlu olur (tarayıcı uyarısı da bu yüzden doğru çalışır).
+    function setRequired(container, on) {
+        container.querySelectorAll('input, select').forEach(function (el) { el.required = on; });
+    }
+
+    function toggleRoleFields() {
+        const val = roleSelect.value;
+        const isPatient = val === 'Patient';
+        const isDoctor = val === 'Doctor';
+        patientFields.classList.toggle('d-none', !isPatient);
+        doctorFields.classList.toggle('d-none', !isDoctor);
+        setRequired(patientFields, isPatient);
+        setRequired(doctorFields, isDoctor);
+    }
+
+    function onlyDigits(el) {
+        if (!el) return;
+        el.addEventListener('input', function () {
+            this.value = this.value.replace(/\D/g, '').slice(0, 11);
+        });
+    }
+
+    // Oda numarasını kayıt biçimine getirir: "d1" -> "D-1", "k101" -> "K-101"
+    function canonicalRoom(raw) {
+        const key = raw.replace(/[^A-Za-z0-9]/g, '').toUpperCase();
+        const m = key.match(/^([A-Z]+)(\d+)$/);
+        return m ? m[1] + '-' + m[2] : key;
+    }
+
+    if (roomInput) {
+        roomInput.addEventListener('blur', function () {
+            if (this.value.trim()) this.value = canonicalRoom(this.value.trim());
+        });
+    }
+
+    function scorePassword(p) {
+        let s = 0;
+        if (p.length >= 8) s++;
+        if (/[A-ZÇĞİÖŞÜ]/.test(p)) s++;
+        if (/[a-zçğıöşü]/.test(p)) s++;
+        if (/[0-9]/.test(p)) s++;
+        if (/[^A-Za-z0-9ÇĞİÖŞÜçğıöşü]/.test(p)) s++;
+        return s;
+    }
+
+    function updatePassMeter() {
+        const s = scorePassword(passInput.value);
+        const pct = Math.round((s / 5) * 100);
+        passMeter.style.width = pct + '%';
+        passMeter.className = 'progress-bar ' + (s <= 2 ? 'bg-danger' : s <= 4 ? 'bg-warning' : 'bg-success');
+        passMeterText.textContent = passInput.value ? (s <= 2 ? 'Zayıf şifre' : s <= 4 ? 'Orta güçlükte şifre' : 'Güçlü şifre') : '';
+    }
+
+    roleSelect.addEventListener('change', toggleRoleFields);
+    onlyDigits(tcInput);
+    onlyDigits(phoneInput);
+    passInput.addEventListener('input', updatePassMeter);
+    toggleRoleFields();
+
+    document.querySelectorAll('[data-toggle-pass]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            const input = document.getElementById(this.getAttribute('data-toggle-pass'));
+            const show = input.type === 'password';
+            input.type = show ? 'text' : 'password';
+            this.textContent = show ? 'Gizle' : 'Göster';
+        });
+    });
+</script>

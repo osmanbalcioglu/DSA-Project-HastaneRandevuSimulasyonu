@@ -1,0 +1,342 @@
+@{
+    ViewData["Title"] = "Ana Sayfa";
+    bool isLoggedIn = Context.Session.GetInt32("UserId").HasValue;
+
+    var rehberGaleri = HastaneRandevuSimulasyonu.Data.SaglikRehberiCatalog.EnUstteki(10).ToArray();
+}
+
+<style>
+    .ana-panel {
+        border: 1px solid #e3ebf3;
+        border-radius: 0.9rem;
+        background-color: #ffffff;
+        box-shadow: 0 0.25rem 0.9rem rgba(15, 23, 42, 0.05);
+    }
+
+    .galeri-okuma-bandi {
+        background: linear-gradient(180deg, rgba(15, 23, 42, 0.10) 0%, rgba(15, 23, 42, 0.86) 45%, rgba(10, 25, 47, 0.94) 100%);
+    }
+
+    .hizli-erisim-kart {
+        border: 1px solid #e2e8f0 !important;
+        border-radius: 0.85rem !important;
+        background-color: #ffffff !important;
+        transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+        .hizli-erisim-kart:hover {
+            transform: translateY(-2px);
+            border-color: #93c5fd !important;
+            box-shadow: 0 0.45rem 1rem rgba(13, 110, 253, 0.08) !important;
+        }
+
+    .haber-satir-kart {
+        border: 1px solid #e6edf5;
+        border-left: 3px solid #0d6efd;
+        border-radius: 0.65rem;
+        background-color: #f8fbfe;
+        transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+        .haber-satir-kart:hover {
+            transform: translateX(3px);
+            background-color: #eef5fc;
+            border-color: #bfdbfe;
+            border-left-color: #0b5ed7;
+        }
+</style>
+
+<div class="container-fluid px-3 px-md-4 py-3">
+    <div class="row g-3 align-items-stretch">
+        <!-- SOL GENİŞ ALAN: Son 5 Paylaşım Görselli Galeri / Slider -->
+        <div class="col-lg-9">
+            <div class="ana-panel h-100 d-flex flex-column justify-content-between overflow-hidden">
+                <div id="sonBesGaleri" class="carousel slide" data-bs-ride="false" data-bs-wrap="true">
+                    <div class="carousel-inner">
+                        @for (int i = 0; i < rehberGaleri.Length; i++)
+                        {
+                            var item = rehberGaleri[i];
+                            var makaleUrl = Url.Action(item.Action, "Home");
+                            <div class="carousel-item @(i == 0 ? "active" : "")"
+                                 data-index="@i"
+                                 data-baslik="@item.Baslik"
+                                 data-url="@makaleUrl">
+                                <div class="position-relative w-100 d-flex align-items-end text-white"
+                                     style="height: 560px; background: linear-gradient(125deg, #0b579b 0%, #1577b8 55%, #1ea39e 100%);">
+                                    <img src="@item.Gorsel"
+                                         asp-append-version="true"
+                                         alt="@item.Baslik"
+                                         class="position-absolute top-0 start-0 w-100 h-100"
+                                         style="object-fit: cover; object-position: center; z-index: 0;"
+                                         onerror="this.style.display='none';" />
+
+                                    <div class="position-absolute top-0 start-0 w-100 h-100 galeri-okuma-bandi"
+                                         style="z-index: 1;"></div>
+
+                                    <div class="position-relative px-5 py-4 w-100" style="z-index: 4;">
+                                        <h3 class="fw-bold mb-1" style="text-shadow: 0 2px 8px rgba(0,0,0,0.45);">@item.Baslik</h3>
+                                        <p class="mb-3 small opacity-90" style="max-width: 560px; text-shadow: 0 1px 4px rgba(0,0,0,0.45);">@item.KisaYazi</p>
+                                        <a href="@makaleUrl" class="btn btn-light btn-sm fw-semibold px-3 shadow-sm">
+                                            Makaleyi Oku →
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+
+                    <button id="galeriOncekiBtn" class="carousel-control-prev" type="button" style="z-index: 5; width: 40px;">
+                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Önceki</span>
+                    </button>
+                    <button id="galeriSonrakiBtn" class="carousel-control-next" type="button" style="z-index: 5; width: 40px;">
+                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Sonraki</span>
+                    </button>
+                </div>
+
+                <div class="px-3 py-2 bg-light border-top d-flex flex-wrap justify-content-between align-items-center gap-2">
+                    <div class="d-flex align-items-center gap-2">
+                        <div id="galeriNoktalar" class="d-flex gap-1">
+                            @for (int i = 0; i < rehberGaleri.Length; i++)
+                            {
+                                <button type="button"
+                                        class="btn p-0 rounded-circle border-0 @(i == 0 ? "bg-primary" : "bg-secondary bg-opacity-50")"
+                                        style="width: 10px; height: 10px;"
+                                        data-slide-index="@i"
+                                        aria-label="Paylaşım @(i + 1)"></button>
+                            }
+                        </div>
+                        <a id="galeriAktifBaslik"
+                           href="@Url.Action(rehberGaleri[0].Action, "Home")"
+                           class="small text-dark fw-semibold text-decoration-none ms-1">
+                            @rehberGaleri[0].Baslik
+                        </a>
+                    </div>
+
+                    <a asp-controller="Home" asp-action="SaglikRehberi" class="small fw-semibold text-primary text-decoration-none">
+                        Tüm Sağlık Rehberi →
+                    </a>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- SAĞ SÜTUN: Haberler & Duyurular -->
+        <div class="col-lg-3">
+            <div class="ana-panel h-100 d-flex flex-column justify-content-between p-3">
+                <div>
+                    <h5 class="fw-bold text-center text-dark pb-2 mb-3 border-bottom">Haberler &amp; Duyurular</h5>
+                    <div class="d-flex flex-column gap-2">
+                        @{
+                            var sonHaberler = HastaneRandevuSimulasyonu.Data.HaberDuyuruCatalog.EnUstteki(10);
+                        }
+                        @if (sonHaberler.Count == 0)
+                        {
+                            <div class="text-center text-muted small py-4">Henüz haber veya duyuru yok.</div>
+                        }
+                        @foreach (var h in sonHaberler)
+                        {
+                            <a href="@Url.Action(h.Action, "Home")"
+                               class="haber-satir-kart p-2 text-dark text-decoration-none d-flex justify-content-between align-items-center">
+                                <span class="small fw-bold text-uppercase">@h.Baslik</span>
+                                <span class="text-primary small ms-2">›</span>
+                            </a>
+                        }
+                    </div>
+                </div>
+
+                <div class="text-center pt-3 mt-2 border-top">
+                    <a asp-controller="Home" asp-action="HaberlerVeDuyurular" class="small fw-semibold text-primary text-decoration-none">
+                        Daha Fazlası →
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .adim-no { width: 52px; height: 52px; margin: 0 auto; border-radius: 50%; background-color: #0d6efd; color: #ffffff; font-weight: 700; font-size: 1.2rem; display: flex; align-items: center; justify-content: center; }
+</style>
+
+<!-- ANASAYFA BANNER -->
+@{
+    var anasayfaBanner = new HastaneRandevuSimulasyonu.Models.BannerModel
+    {
+        Gorsel = "/images/banner/saglik-banner-foto.jpg",
+        FotoSagda = true,
+        Etiket = "Online Randevu",
+        Baslik = "Randevunuzu Online Alın",
+        AltBaslik = "Hafta içi 08:30–16:45 arasında, 15 dakikalık aralıklarla randevu oluşturun.",
+        BirincilMetin = isLoggedIn ? "Randevu Paneline Git" : "Randevu Al",
+        BirincilUrl = isLoggedIn ? Url.Action("Index", "Dashboard") : Url.Action("Login", "Account"),
+        IkincilMetin = "Tıbbi Birimler",
+        IkincilUrl = Url.Action("TibbiBirimler", "Home"),
+        UcuncuMetin = "Sağlık Rehberi",
+        UcuncuUrl = Url.Action("SaglikRehberi", "Home")
+    };
+}
+<div class="container-fluid px-3 px-md-4 pt-2 pb-2">
+    <partial name="_Banner" model="anasayfaBanner" />
+</div>
+
+<!-- ÖZET BİLGİLER -->
+@{
+    var toplamBirim = HastaneRandevuSimulasyonu.Data.MedicalUnitCatalog.All.Count;
+}
+<div class="container py-4">
+    <div class="row g-3 text-center">
+        <div class="col-md-4">
+            <div class="ana-panel p-3 h-100">
+                <div class="fs-3 fw-bold text-primary">@toplamBirim</div>
+                <div class="small text-muted">Tıbbi birim ve bölüm</div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="ana-panel p-3 h-100">
+                <div class="fs-3 fw-bold text-primary">15 dk</div>
+                <div class="small text-muted">Randevu aralığı</div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="ana-panel p-3 h-100">
+                <div class="fs-3 fw-bold text-primary">Hafta içi</div>
+                <div class="small text-muted">Randevu günleri</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- TIBBI BIRIMLER -->
+@{
+    var onerilenBirimler = new[] { "kardiyoloji", "noroloji", "ortopedi", "goz-sagligi-ve-hastaliklari", "kulak-burun-bogaz-hastaliklari", "agiz-ve-dis-sagligi", "kadin-hastaliklari-dogum", "dermatoloji" };
+}
+<div class="container py-5">
+    <div class="text-center mb-4">
+        <h2 class="fw-bold mb-2">Tıbbi Birimlerimiz</h2>
+        <p class="text-muted mb-0">Deneyimli uzman kadromuzla geniş bir yelpazede sağlık hizmeti sunuyoruz.</p>
+    </div>
+
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3">
+        @foreach (var slug in onerilenBirimler)
+        {
+            var birim = HastaneRandevuSimulasyonu.Data.MedicalUnitCatalog.FindBySlug(slug);
+            if (birim != null)
+            {
+                <div class="col">
+                    <partial name="_BirimKart" model="birim" />
+                </div>
+            }
+        }
+    </div>
+
+    <div class="text-center mt-4">
+        <a asp-controller="Home" asp-action="TibbiBirimler" class="fw-semibold text-decoration-none">Tüm Birimleri Gör →</a>
+    </div>
+</div>
+
+<!-- NASIL RANDEVU ALIRIM -->
+<div class="randevu-band py-5">
+    <div class="container randevu-kart">
+        <div class="text-center mb-4">
+            <h2 class="fw-bold mb-2">Nasıl Randevu Alırım?</h2>
+            <p class="text-muted mb-0">Üç basit adımda randevunuzu oluşturun.</p>
+        </div>
+
+        <div class="row g-4 text-center">
+            <div class="col-md-4">
+                <div class="adim-no">1</div>
+                <h5 class="fw-bold mt-3">Üye olun</h5>
+                <p class="text-muted small mb-0">TC Kimlik No ve telefon numaranızla hesap oluşturun, ardından giriş yapın.</p>
+            </div>
+            <div class="col-md-4">
+                <div class="adim-no">2</div>
+                <h5 class="fw-bold mt-3">Bölüm ve saat seçin</h5>
+                <p class="text-muted small mb-0">İhtiyacınıza uygun branşı ve doktoru seçin. Pazartesi–Cuma, 08:30–11:45 ve 13:00–16:45 arasında uygun saati belirleyin.</p>
+            </div>
+            <div class="col-md-4">
+                <div class="adim-no">3</div>
+                <h5 class="fw-bold mt-3">Randevunuzu onaylayın</h5>
+                <p class="text-muted small mb-0">Randevunuz hemen oluşur. Seçtiğiniz saat doluysa bekleme listesine de yazılabilirsiniz.</p>
+            </div>
+        </div>
+
+        <div class="text-center mt-5">
+            @if (isLoggedIn)
+            {
+                <a asp-controller="Dashboard" asp-action="Index" class="btn btn-primary btn-lg px-4">Randevu Paneline Git</a>
+            }
+            else
+            {
+                <a asp-controller="Account" asp-action="Login" class="btn btn-primary btn-lg px-4">Randevu Al</a>
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        (function () {
+            var galeri = document.getElementById('sonBesGaleri');
+            if (!galeri) return;
+
+            var slaytlar = Array.prototype.slice.call(galeri.querySelectorAll('.carousel-item'));
+            var noktalar = Array.prototype.slice.call(document.querySelectorAll('#galeriNoktalar button'));
+            var aktifBaslikLink = document.getElementById('galeriAktifBaslik');
+            var oncekiBtn = document.getElementById('galeriOncekiBtn');
+            var sonrakiBtn = document.getElementById('galeriSonrakiBtn');
+
+            if (slaytlar.length === 0) return;
+
+            var aktifIndex = 0;
+
+            function slaytiGoster(hedefIndex) {
+                var toplam = slaytlar.length;
+                aktifIndex = ((hedefIndex % toplam) + toplam) % toplam;
+
+                slaytlar.forEach(function (slayt, idx) {
+                    if (idx === aktifIndex) {
+                        slayt.classList.add('active');
+                    } else {
+                        slayt.classList.remove('active');
+                    }
+                });
+
+                noktalar.forEach(function (nokta, idx) {
+                    if (idx === aktifIndex) {
+                        nokta.classList.remove('bg-secondary', 'bg-opacity-50');
+                        nokta.classList.add('bg-primary');
+                    } else {
+                        nokta.classList.remove('bg-primary');
+                        nokta.classList.add('bg-secondary', 'bg-opacity-50');
+                    }
+                });
+
+                var aktifSlayt = slaytlar[aktifIndex];
+                if (aktifSlayt && aktifBaslikLink) {
+                    aktifBaslikLink.textContent = aktifSlayt.getAttribute('data-baslik') || '';
+                    aktifBaslikLink.setAttribute('href', aktifSlayt.getAttribute('data-url') || '/Home/SaglikRehberi');
+                }
+            }
+
+            if (oncekiBtn) {
+                oncekiBtn.addEventListener('click', function () {
+                    slaytiGoster(aktifIndex - 1);
+                });
+            }
+
+            if (sonrakiBtn) {
+                sonrakiBtn.addEventListener('click', function () {
+                    slaytiGoster(aktifIndex + 1);
+                });
+            }
+
+            noktalar.forEach(function (nokta, idx) {
+                nokta.addEventListener('click', function () {
+                    slaytiGoster(idx);
+                });
+            });
+        })();
+    </script>
+}

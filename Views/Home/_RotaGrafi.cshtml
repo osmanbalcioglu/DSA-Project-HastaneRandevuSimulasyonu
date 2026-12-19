@@ -1,0 +1,61 @@
+@model HastaneRandevuSimulasyonu.Models.UlasimPlanlayiciViewModel
+@{
+    string F(double v) => v.ToString(System.Globalization.CultureInfo.InvariantCulture);
+
+    // Razor, <text> etiketini kendi özel etiketi olarak kullanır (RZ1023), bu yüzden SVG metnini C# içinde üretiyoruz
+    string Metin(double x, double y, string icerik, string stil) =>
+        "<text x='" + F(x) + "' y='" + F(y) + "' " + stil + ">" + System.Net.WebUtility.HtmlEncode(icerik) + "</text>";
+
+    var hastaneKodu = HastaneRandevuSimulasyonu.Data.DistrictNetwork.HospitalCode;
+    var baslangicKodu = Model.BaslangicIlce?.Code;
+    var konumlar = Model.Ilceler.ToDictionary(d => d.Code, d => d);
+    var rotaDugumleri = new HashSet<string>(Model.RotaKodlari);
+    var vurgulu = new HashSet<string>();
+    for (int i = 0; i < Model.RotaKodlari.Count - 1; i++)
+    {
+        vurgulu.Add(Model.RotaKodlari[i] + "|" + Model.RotaKodlari[i + 1]);
+        vurgulu.Add(Model.RotaKodlari[i + 1] + "|" + Model.RotaKodlari[i]);
+    }
+}
+<div class="p-2 rounded-4 bg-light border">
+    <svg viewBox="0 0 660 340" class="w-100 h-auto" role="img" aria-label="İstanbul ilçeleri arası yol ağı">
+        <rect x="0" y="0" width="660" height="340" rx="16" fill="#f8fbfe" />
+        @foreach (var yol in Model.Yollar)
+        {
+            var a = konumlar[yol.FromCode];
+            var b = konumlar[yol.ToCode];
+            bool secili = vurgulu.Contains(yol.FromCode + "|" + yol.ToCode);
+            <line x1="@F(a.X)" y1="@F(a.Y)" x2="@F(b.X)" y2="@F(b.Y)"
+                  stroke="@(secili ? "#FF6B1A" : "#d3dde8")"
+                  stroke-width="@(secili ? "5" : "1.4")" stroke-linecap="round" />
+            @if (secili)
+            {
+                @Html.Raw(Metin((a.X + b.X) / 2, (a.Y + b.Y) / 2 - 5, yol.Km.ToString("0") + " km", "font-size='11' font-weight='600' fill='#b84a00' text-anchor='middle'"))
+            }
+        }
+        @foreach (var d in Model.Ilceler)
+        {
+            bool hastane = d.Code == hastaneKodu;
+            bool baslangic = d.Code == baslangicKodu;
+            bool rotada = rotaDugumleri.Contains(d.Code);
+            bool onemli = hastane || baslangic || rotada;
+            string dolgu = hastane ? "#0d6efd" : (baslangic ? "#FF6B1A" : (rotada ? "#ffffff" : "#e2e8f0"));
+            string cizgi = onemli ? "#14197A" : "#94a3b8";
+            <circle cx="@F(d.X)" cy="@F(d.Y)" r="@(hastane ? "9" : (onemli ? "7" : "4.5"))" fill="@dolgu" stroke="@cizgi" stroke-width="1.8">
+                <title>@d.Name</title>
+            </circle>
+            @if (onemli)
+            {
+                string etiket = hastane ? "Hastane" : d.Name;
+                @Html.Raw(Metin(d.X, d.Y - 12, etiket, "font-size='11' font-weight='600' fill='#14197A' text-anchor='middle'"))
+            }
+        }
+    </svg>
+    <div class="d-flex flex-wrap gap-3 small text-muted mt-2 px-1">
+        <span><span class="d-inline-block rounded-circle me-1" style="width:10px;height:10px;background:#FF6B1A"></span>Sizin ilçeniz</span>
+        <span><span class="d-inline-block rounded-circle me-1" style="width:10px;height:10px;background:#0d6efd"></span>Hastane</span>
+        <span><span class="d-inline-block me-1" style="width:14px;height:4px;background:#FF6B1A"></span>En kısa yol</span>
+        <span><span class="d-inline-block me-1" style="width:14px;height:3px;background:#d3dde8"></span>Diğer yollar</span>
+        <span class="text-muted">· İlçelerin üzerine gelince adı görünür</span>
+    </div>
+</div>

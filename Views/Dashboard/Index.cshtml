@@ -1,0 +1,1143 @@
+@model HastaneRandevuSimulasyonu.Controllers.RoleDashboardViewModel
+@{ ViewData["BodyClass"] = "randevu-arka"; }
+@using HastaneRandevuSimulasyonu.Models
+@using HastaneRandevuSimulasyonu.Data
+@using HastaneRandevuSimulasyonu.Services
+@using System.Globalization
+@{
+    string F(double value) => value.ToString("0.#", CultureInfo.InvariantCulture);
+}
+@{
+    ViewData["Title"] = "Hastane Randevu Paneli";
+    bool isPatient = Model.Role == nameof(UserRole.Patient);
+    bool isDoctor = Model.Role == nameof(UserRole.Doctor);
+    bool isSuperUser = Model.Role == nameof(UserRole.SuperUser);
+    bool canBook = isPatient || isSuperUser;
+    string minDateStr = DateTime.Today.ToString("yyyy-MM-dd");
+    string roleLabel = isPatient ? "Hasta" : isDoctor ? "Doktor" : "Süper Kullanıcı";
+
+    var allowedTimes = new List<string>();
+    var tMorning = new TimeSpan(8, 30, 0);
+    var endMorning = new TimeSpan(11, 45, 0);
+    while (tMorning <= endMorning)
+    {
+        allowedTimes.Add($"{tMorning.Hours:D2}:{tMorning.Minutes:D2}");
+        tMorning = tMorning.Add(TimeSpan.FromMinutes(15));
+    }
+    var tAfternoon = new TimeSpan(13, 0, 0);
+    var endAfternoon = new TimeSpan(16, 45, 0);
+    while (tAfternoon <= endAfternoon)
+    {
+        allowedTimes.Add($"{tAfternoon.Hours:D2}:{tAfternoon.Minutes:D2}");
+        tAfternoon = tAfternoon.Add(TimeSpan.FromMinutes(15));
+    }
+
+    string GetStatusText(Appointment appt) => appt.Status == AppointmentStatus.Cancelled
+        ? "İptal Edildi"
+        : (appt.Status == AppointmentStatus.Scheduled && appt.AppointmentDateTime < DateTime.Now) ? "Geçmiş" : "Aktif";
+
+    var todayList = Model.AvlOrderedAppointments
+        .Where(a => a.Status != AppointmentStatus.Cancelled && a.AppointmentDateTime.Date == DateTime.Today)
+        .ToList();
+
+    var kpis = isSuperUser
+        ? new (string Label, string Value, string Tone)[]
+        {
+            ("Aktif randevu", Model.TotalAppointments.ToString(), "blue"),
+            ("Doktor", Model.TotalDoctors.ToString(), "pink"),
+            ("Hasta", Model.TotalPatients.ToString(), "teal"),
+            ("Bekleyen kuyruk", Model.PendingWaitlistCount.ToString(), "gold")
+        }
+        : isDoctor
+        ? new (string Label, string Value, string Tone)[]
+        {
+            ("Bugünkü randevu", Model.TodayCount.ToString(), "blue"),
+            ("Yaklaşan", Model.UpcomingCount.ToString(), "teal"),
+            ("Bekleyen kuyruk", Model.PendingWaitlistCount.ToString(), "gold"),
+            ("İptal", Model.CancelledCount.ToString(), "pink")
+        }
+        : new (string Label, string Value, string Tone)[]
+        {
+            ("Yaklaşan randevu", Model.UpcomingCount.ToString(), "blue"),
+            ("Bugün", Model.TodayCount.ToString(), "teal"),
+            ("Bekleme sırası", Model.WaitlistPosition.HasValue ? "#" + Model.WaitlistPosition.Value : "—", "gold"),
+            ("İptal edilen", Model.CancelledCount.ToString(), "pink")
+        };
+}
+
+<div class="container-fluid px-3 px-lg-4 py-4">
+
+    <section class="dash-hero mb-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-start gap-3">
+            <div>
+                <span class="dash-pill">@roleLabel paneli</span>
+                <h2 class="dash-title mt-3 mb-1">Merhaba, @Model.FullName</h2>
+                <p class="dash-sub mb-0">
+                    @if (isSuperUser)
+                    {
+                        <text>Sistemin tamamını yönetin ve veri yapılarını canlı olarak izleyin.</text>
+                    }
+                    else if (isDoctor)
+                    {
+                        <text>Bugünkü programınızı ve bekleme kuyruğunuzu takip edin.</text>
+                    }
+                    else
+                    {
+                        <text>Randevunuzu alın, en erken boş saati bulun ve bekleme sıranızı takip edin.</text>
+                    }
+                </p>
+            </div>
+            <a asp-controller="Account" asp-action="Logout" class="btn btn-light rounded-pill px-4 fw-semibold">Çıkış Yap</a>
+        </div>
+        <div class="row g-3 mt-2">
+            @foreach (var k in kpis)
+            {
+                <div class="col-6 col-lg-3">
+                    <div class="kpi-tile kpi-@k.Tone">
+                        <div class="kpi-label">@k.Label</div>
+                        <div class="kpi-value">@k.Value</div>
+                    </div>
+                </div>
+            }
+        </div>
+    </section>
+
+    @if (!string.IsNullOrWhiteSpace(Model.StatusMessage))
+    {
+        <div class="alert alert-success rounded-4 shadow-sm">@Model.StatusMessage</div>
+    }
+    @if (!string.IsNullOrWhiteSpace(Model.ErrorMessage))
+    {
+        <div class="alert alert-danger rounded-4 shadow-sm">@Model.ErrorMessage</div>
+    }
+
+    <ul class="nav nav-pills dash-tabs gap-2 mb-4" role="tablist">
+        <li class="nav-item" role="presentation">
+            <button class="nav-link active" data-bs-toggle="pill" data-bs-target="#tab-genel" aria-controls="tab-genel" type="button" role="tab">Genel bakış</button>
+        </li>
+        @if (canBook)
+        {
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-randevu" aria-controls="tab-randevu" type="button" role="tab">Randevu al</button>
+            </li>
+        }
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-liste" aria-controls="tab-liste" type="button" role="tab">@(isDoctor ? "Hastalarım" : "Randevularım")</button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-kuyruk" aria-controls="tab-kuyruk" type="button" role="tab">Bekleme listesi</button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-yol" aria-controls="tab-yol" type="button" role="tab">Hastane ulaşımı</button>
+        </li>
+        @if (isSuperUser)
+        {
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-yonetim" aria-controls="tab-yonetim" type="button" role="tab">Yönetim</button>
+            </li>
+        }
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-lab" aria-controls="tab-lab" type="button" role="tab">Algoritma laboratuvarı</button>
+        </li>
+    </ul>
+
+    <div class="tab-content">
+
+        <!-- GENEL BAKIŞ -->
+        <div class="tab-pane fade show active" id="tab-genel" role="tabpanel">
+            <div class="row g-4">
+                <div class="col-lg-7">
+                    <div class="dash-card mb-4">
+                        <div class="dash-card-head">
+                            <h5 class="mb-0">Sıradaki randevu</h5>
+                            <span class="complexity-badge">AVL en küçük anahtar: O(log n)</span>
+                        </div>
+                        @if (Model.NextAppointment == null)
+                        {
+                            <p class="text-muted mb-0">Yaklaşan randevu bulunmuyor.</p>
+                        }
+                        else
+                        {
+                            var next = Model.NextAppointment;
+                            <div class="next-appt">
+                                <div>
+                                    <div class="next-date">@next.AppointmentDateTime.ToString("dd MMMM yyyy, dddd")</div>
+                                    <div class="text-muted">@(next.Department?.Name ?? "-") · @(next.Doctor?.User?.FullName ?? "-")</div>
+                                    @if (!isPatient)
+                                    {
+                                        <div class="text-muted small">Hasta: @(next.Patient?.User?.FullName ?? "-")</div>
+                                    }
+                                </div>
+                                <div class="next-time ms-auto">@next.AppointmentDateTime.ToString("HH:mm")</div>
+                            </div>
+                        }
+                    </div>
+
+                    <div class="dash-card">
+                        <div class="dash-card-head">
+                            <h5 class="mb-0">Zaman çizelgesi</h5>
+                            <span class="complexity-badge">Kronolojik sıra (AVL in-order)</span>
+                        </div>
+                        @if (Model.UpcomingAppointments.Count == 0)
+                        {
+                            <p class="text-muted mb-0">Yaklaşan randevu yok.</p>
+                        }
+                        else
+                        {
+                            <div class="timeline">
+                                @foreach (var a in Model.UpcomingAppointments.Take(6))
+                                {
+                                    <div class="timeline-item">
+                                        <span class="timeline-dot"></span>
+                                        <div class="d-flex justify-content-between flex-wrap gap-2">
+                                            <strong>@a.AppointmentDateTime.ToString("dd.MM.yyyy HH:mm")</strong>
+                                            <span class="badge bg-success">Aktif</span>
+                                        </div>
+                                        <div class="text-muted small">
+                                            @(a.Department?.Name ?? "-") · @(a.Doctor?.User?.FullName ?? "-")
+                                            @if (!isPatient)
+                                            {
+                                                <text>· @(a.Patient?.User?.FullName ?? "-")</text>
+                                            }
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                        }
+                    </div>
+                </div>
+
+                <div class="col-lg-5">
+                    <div class="dash-card mb-4">
+                        <div class="dash-card-head">
+                            <h5 class="mb-0">Bugünkü program</h5>
+                            <span class="small text-muted">@DateTime.Today.ToString("dd MMMM")</span>
+                        </div>
+                        @if (todayList.Count == 0)
+                        {
+                            <p class="text-muted mb-0">Bugün için randevu yok.</p>
+                        }
+                        else
+                        {
+                            <ul class="today-list">
+                                @foreach (var a in todayList)
+                                {
+                                    <li>
+                                        <span class="today-time">@a.AppointmentDateTime.ToString("HH:mm")</span>
+                                        <span>@(isDoctor ? (a.Patient?.User?.FullName ?? "-") : (a.Department?.Name ?? "-"))</span>
+                                    </li>
+                                }
+                            </ul>
+                        }
+                    </div>
+
+                    @if (isSuperUser)
+                    {
+                        <div class="dash-card">
+                            <div class="dash-card-head">
+                                <h5 class="mb-0">En yoğun branşlar</h5>
+                                <span class="complexity-badge">Maksimum yığın (PriorityQueue)</span>
+                            </div>
+                            @if (Model.DepartmentLoads.Count == 0)
+                            {
+                                <p class="text-muted mb-0">Henüz veri yok.</p>
+                            }
+                            else
+                            {
+                                foreach (var load in Model.DepartmentLoads)
+                                {
+                                    int pct = Model.TotalAppointments > 0 ? (int)Math.Round(100.0 * load.Count / Model.TotalAppointments) : 0;
+                                    <div class="load-row">
+                                        <div class="d-flex justify-content-between small">
+                                            <span>@load.Name (@load.LocationCode)</span>
+                                            <strong>@load.Count</strong>
+                                        </div>
+                                        <div class="progress load-bar">
+                                            <div class="progress-bar" style="width: @pct%;"></div>
+                                        </div>
+                                    </div>
+                                }
+                            }
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <!-- RANDEVU AL -->
+        @if (canBook)
+        {
+            <div class="tab-pane fade" id="tab-randevu" role="tabpanel">
+                <div class="row g-4">
+                    <div class="col-lg-7">
+                        <div class="dash-card mb-4">
+                            <div class="dash-card-head">
+                                <h5 class="mb-0">Randevu oluştur</h5>
+                                <span class="complexity-badge">Trie ile doktor arama: O(m + k)</span>
+                            </div>
+                            <form asp-action="BookAppointment" method="post" class="row g-3">
+                                @if (isSuperUser)
+                                {
+                                    <div class="col-12">
+                                        <select name="patientId" class="form-select" required>
+                                            <option value="">Hasta seçin...</option>
+                                            @foreach (var p in Model.Patients)
+                                            {
+                                                <option value="@p.Id">@(p.User?.FullName ?? $"Hasta #{p.Id}")</option>
+                                            }
+                                        </select>
+                                    </div>
+                                }
+                                <div class="col-12">
+                                    <input type="text" id="doctorSearch" class="form-control" placeholder="Doktor adı veya branş yazın..." autocomplete="off" />
+                                    <div id="doctorSuggestions" class="suggest-list"></div>
+                                </div>
+                                <div class="col-md-6">
+                                    <select name="departmentId" id="bookDeptSelect" class="form-select" required>
+                                        <option value="">Branş seçin...</option>
+                                        @foreach (var d in Model.Departments)
+                                        {
+                                            <option value="@d.Id">@d.Name (@d.LocationCode)</option>
+                                        }
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <select name="doctorId" id="bookDoctorSelect" class="form-select" required>
+                                        <option value="">Önce branş seçin...</option>
+                                        @foreach (var doc in Model.Doctors)
+                                        {
+                                            <option value="@doc.Id" data-dept="@doc.DepartmentId">
+                                                @(doc.User?.FullName ?? $"Doktor #{doc.Id}") (@(doc.Department?.Name) - @doc.RoomCode)
+                                            </option>
+                                        }
+                                    </select>
+                                </div>
+                                <div class="col-md-5">
+                                    <input type="date" name="appointmentDate" id="bookDateInput" min="@minDateStr" class="form-control" required />
+                                    <div id="dateError" class="text-danger small mt-1 d-none"></div>
+                                </div>
+                                <div class="col-md-4">
+                                    <select name="appointmentTime" id="bookTimeSelect" class="form-select" required>
+                                        <option value="">Saat seçin...</option>
+                                        @foreach (var slot in allowedTimes)
+                                        {
+                                            <option value="@slot">@slot</option>
+                                        }
+                                    </select>
+                                </div>
+                                <div class="col-md-3">
+                                    <button type="submit" class="btn btn-primary w-100 rounded-pill">Randevu al</button>
+                                </div>
+                            </form>
+                            <div class="rule-box mt-3">
+                                <strong>Randevu kuralları</strong>
+                                <ul class="mb-0 mt-2 ps-3">
+                                    <li>Yalnızca hafta içi (Pazartesi–Cuma), bugünden itibaren randevu alınabilir.</li>
+                                    <li>Mesai saatleri 08:30–11:45 ve 13:00–16:45; randevular 15 dakikalık aralıklarla.</li>
+                                    <li>Tarihi geçmemiş aktif bir randevunuz varken aynı branştan yeni randevu alamazsınız.</li>
+                                    <li>Aynı gün ve saatte farklı bir branştan da randevu alamazsınız. Farklı gün veya saatte farklı branşlardan randevu alabilirsiniz (örn. Salı Diş, Çarşamba Kardiyoloji, Perşembe KBB).</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-5">
+                        <div class="dash-card mb-4">
+                            <div class="dash-card-head">
+                                <h5 class="mb-0">En erken boş saat</h5>
+                                <span class="complexity-badge">HashSet ile çakışma kontrolü: O(1)</span>
+                            </div>
+                            <form method="get" asp-action="Index" class="row g-2 mb-3">
+                                <div class="col-8">
+                                    <select name="slotDoctorId" class="form-select" required>
+                                        <option value="">Doktor seçin...</option>
+                                        @foreach (var doc in Model.Doctors)
+                                        {
+                                            <option value="@doc.Id" selected="@(Model.SlotDoctorId == doc.Id)">@(doc.User?.FullName ?? $"Doktor #{doc.Id}")</option>
+                                        }
+                                    </select>
+                                </div>
+                                <div class="col-4">
+                                    <button type="submit" class="btn btn-outline-primary w-100 rounded-pill">Bul</button>
+                                </div>
+                            </form>
+                            @if (Model.SlotDoctorId.HasValue)
+                            {
+                                if (Model.EarliestFreeSlots.Count == 0)
+                                {
+                                    <p class="text-muted mb-0">Önümüzdeki üç hafta içinde boş saat bulunamadı.</p>
+                                }
+                                else
+                                {
+                                    <div class="slot-grid">
+                                        @foreach (var s in Model.EarliestFreeSlots)
+                                        {
+                                            <button type="button" class="slot-chip slot-pick" data-doctor="@Model.SlotDoctorId" data-date="@s.ToString("yyyy-MM-dd")" data-time="@s.ToString("HH:mm")">
+                                                <span>@s.ToString("dd MMM ddd")</span>
+                                                <strong>@s.ToString("HH:mm")</strong>
+                                            </button>
+                                        }
+                                    </div>
+                                    <small class="text-muted d-block mt-2">Bir saate tıklayarak randevu formunu otomatik doldurabilirsiniz.</small>
+                                }
+                            }
+                            else
+                            {
+                                <p class="text-muted mb-0">Bir doktor seçerek ilk boş saatlerini görebilirsiniz.</p>
+                            }
+                        </div>
+
+                        <div class="dash-card">
+                            <div class="dash-card-head">
+                                <h5 class="mb-0">Bekleme listesine gir</h5>
+                                <span class="complexity-badge">FIFO kuyruk: O(1)</span>
+                            </div>
+                            <form asp-action="AddToWaitlist" method="post" class="row g-2">
+                                @if (isSuperUser)
+                                {
+                                    <div class="col-12">
+                                        <select name="patientId" class="form-select" required>
+                                            <option value="">Hasta seçin...</option>
+                                            @foreach (var p in Model.Patients)
+                                            {
+                                                <option value="@p.Id">@(p.User?.FullName ?? $"Hasta #{p.Id}")</option>
+                                            }
+                                        </select>
+                                    </div>
+                                }
+                                <div class="col-md-6">
+                                    <select name="departmentId" class="form-select" required>
+                                        <option value="">Branş seçin...</option>
+                                        @foreach (var d in Model.Departments)
+                                        {
+                                            <option value="@d.Id">@d.Name</option>
+                                        }
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <select name="doctorId" class="form-select" required>
+                                        <option value="">Doktor seçin...</option>
+                                        @foreach (var doc in Model.Doctors)
+                                        {
+                                            <option value="@doc.Id">@(doc.User?.FullName ?? $"Doktor #{doc.Id}") (@(doc.Department?.Name))</option>
+                                        }
+                                    </select>
+                                </div>
+                                <div class="col-md-8">
+                                    <input type="datetime-local" name="slotStartTime" class="form-control" required />
+                                </div>
+                                <div class="col-md-4">
+                                    <button type="submit" class="btn btn-warning w-100 rounded-pill">Sıraya gir</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+
+        <!-- RANDEVULARIM / HASTALARIM -->
+        <div class="tab-pane fade" id="tab-liste" role="tabpanel">
+            <div class="dash-card">
+                <div class="dash-card-head">
+                    <h5 class="mb-0">@(isPatient ? "Randevularım" : isDoctor ? "Hastalarım ve randevularım" : "Tüm sistem randevuları")</h5>
+                    <span class="complexity-badge">AVL in-order: zaman sıralı liste</span>
+                </div>
+                @if (Model.AvlOrderedAppointments.Count == 0)
+                {
+                    <p class="text-muted mb-0">Görüntülenecek randevu bulunmuyor.</p>
+                }
+                else
+                {
+                    <div class="table-responsive">
+                        <table class="table align-middle">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Tarih / Saat</th>
+                                    @if (!isPatient)
+                                    {
+                                        <th>Hasta</th>
+                                    }
+                                    @if (!isDoctor)
+                                    {
+                                        <th>Doktor</th>
+                                    }
+                                    <th>Branş</th>
+                                    <th>Oda</th>
+                                    <th>Durum</th>
+                                    <th>İşlem</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var a in Model.AvlOrderedAppointments)
+                                {
+                                    <tr>
+                                        <td>@a.Id</td>
+                                        <td>@a.AppointmentDateTime.ToString("dd.MM.yyyy HH:mm")</td>
+                                        @if (!isPatient)
+                                        {
+                                            <td>@(a.Patient?.User?.FullName ?? $"Hasta #{a.PatientId}")</td>
+                                        }
+                                        @if (!isDoctor)
+                                        {
+                                            <td>@(a.Doctor?.User?.FullName ?? $"Doktor #{a.DoctorId}")</td>
+                                        }
+                                        <td>@(a.Department?.Name ?? "-")</td>
+                                        <td>@(a.Doctor?.RoomCode ?? "-")</td>
+                                        <td>
+                                            <span class="badge @(GetStatusText(a) == "Aktif" ? "bg-success" : "bg-secondary")">@GetStatusText(a)</span>
+                                        </td>
+                                        <td>
+                                            @if (a.Status == AppointmentStatus.Scheduled && a.AppointmentDateTime >= DateTime.Now)
+                                            {
+                                                <form asp-action="CancelAppointment" method="post" class="d-inline">
+                                                    <input type="hidden" name="appointmentId" value="@a.Id" />
+                                                    <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill">İptal et</button>
+                                                </form>
+                                            }
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <!-- BEKLEME LISTESI -->
+        <div class="tab-pane fade" id="tab-kuyruk" role="tabpanel">
+            <div class="row g-4">
+                <div class="col-lg-8">
+                    <div class="dash-card">
+                        <div class="dash-card-head">
+                            <h5 class="mb-0">Bekleme listesi (FIFO)</h5>
+                            <span class="complexity-badge">Kuyruk: ilk giren ilk çıkar</span>
+                        </div>
+                        @if (Model.FifoQueueOrder.Count == 0)
+                        {
+                            <p class="text-muted mb-0">Bekleme listesinde kayıt yok.</p>
+                        }
+                        else
+                        {
+                            <ol class="mb-3">
+                                @foreach (var w in Model.FifoQueueOrder)
+                                {
+                                    <li class="mb-1">
+                                        @if (!isPatient)
+                                        {
+                                            <strong>@(w.Patient?.User?.FullName ?? $"Hasta #{w.PatientId}")</strong>
+                                            <span> · </span>
+                                        }
+                                        @(w.Department?.Name ?? "-") · @(w.Doctor?.User?.FullName ?? "-") · @w.SlotStartTime.ToString("dd.MM.yyyy HH:mm")
+                                    </li>
+                                }
+                            </ol>
+                            @if (isSuperUser)
+                            {
+                                var firstItem = Model.FifoQueueOrder.First();
+                                <form asp-action="DequeueWaitlist" method="post" class="d-inline">
+                                    <input type="hidden" name="doctorId" value="@firstItem.DoctorId" />
+                                    <input type="hidden" name="slotStartTime" value="@firstItem.SlotStartTime.ToString("o")" />
+                                    <button type="submit" class="btn btn-success rounded-pill">Sıradaki ilk hastayı kuyruktan çıkar (Dequeue)</button>
+                                </form>
+                            }
+                        }
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    @if (isPatient)
+                    {
+                        <div class="dash-card mb-4">
+                            <h5 class="mb-2">Sıra durumunuz</h5>
+                            @if (Model.WaitlistPosition.HasValue)
+                            {
+                                <div class="kpi-value text-primary">#@Model.WaitlistPosition.Value</div>
+                                <p class="text-muted small mb-0">Aynı doktor ve saat için bekleme kuyruğundaki sıranız.</p>
+                            }
+                            else
+                            {
+                                <p class="text-muted mb-0">Bekleme listesinde kaydınız yok.</p>
+                            }
+                        </div>
+                    }
+                    <div class="dash-card">
+                        <h5 class="mb-2">Kuyruk özeti</h5>
+                        <p class="mb-0">Toplam bekleyen kayıt: <strong>@Model.PendingWaitlistCount</strong></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- HASTANE ULAŞIMI -->
+        <div class="tab-pane fade" id="tab-yol" role="tabpanel">
+            <div class="dash-card mb-4">
+                <div class="dash-card-head">
+                    <h5 class="mb-0">Hastane içi yol tarifi</h5>
+                    <span class="complexity-badge">Dijkstra + öncelik kuyruğu: O((V+E) log V)</span>
+                </div>
+                <p class="text-muted small mb-3">Bulunduğunuz yeri ve gitmek istediğiniz birimi seçin. Rota, aşağıdaki krokide ve metre cinsinden gösterilir.</p>
+
+                @if (Model.Locations.Count == 0)
+                {
+                    <p class="text-muted mb-0">Henüz konum tanımlanmadı.</p>
+                }
+                else
+                {
+                    <form asp-action="FindShortestPath" method="post" class="row g-2 mb-2">
+                        <div class="col-md-5">
+                            <label class="form-label small fw-semibold">Bulunduğunuz yer</label>
+                            <select name="startCode" class="form-select" required>
+                                <option value="">Seçin...</option>
+                                @foreach (var l in Model.Locations)
+                                {
+                                    <option value="@l.Code" selected="@(Model.StartLocationCode == l.Code)">@l.Code — @l.Name</option>
+                                }
+                            </select>
+                        </div>
+                        <div class="col-md-5">
+                            <label class="form-label small fw-semibold">Gitmek istediğiniz yer</label>
+                            <select name="endCode" class="form-select" required>
+                                <option value="">Seçin...</option>
+                                @foreach (var l in Model.Locations)
+                                {
+                                    <option value="@l.Code" selected="@(Model.EndLocationCode == l.Code)">@l.Code — @l.Name</option>
+                                }
+                            </select>
+                        </div>
+                        <div class="col-md-2 d-flex align-items-end">
+                            <button type="submit" class="btn btn-dark w-100 rounded-pill">Rota bul</button>
+                        </div>
+                    </form>
+
+                    @if (Model.ShortestPathResult != null && Model.ShortestPathResult.IsReachable)
+                    {
+                        <div class="route-summary mt-3">
+                            <div>
+                                <span class="kpi-label">Toplam mesafe</span>
+                                <div class="kpi-value">@F(Model.ShortestPathResult.TotalDistance) m</div>
+                            </div>
+                            <div class="flex-grow-1">
+                                <span class="kpi-label">Güzergâh</span>
+                                <div class="fw-semibold">@string.Join(" → ", Model.ShortestPathResult.PathCodes)</div>
+                            </div>
+                        </div>
+
+                        @if (Model.RouteSegments.Count > 0)
+                        {
+                            <div class="table-responsive mt-3">
+                                <table class="table table-sm align-middle mb-0">
+                                    <thead>
+                                        <tr><th>Adım</th><th>Geçiş</th><th>Mesafe</th></tr>
+                                    </thead>
+                                    <tbody>
+                                        @for (int i = 0; i < Model.RouteSegments.Count; i++)
+                                        {
+                                            var seg = Model.RouteSegments[i];
+                                            <tr>
+                                                <td>@(i + 1)</td>
+                                                <td>@seg.From → @seg.To</td>
+                                                <td>@F(seg.Meters) m</td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                        }
+                    }
+                    else if (Model.ShortestPathResult != null && !string.IsNullOrEmpty(Model.StartLocationCode))
+                    {
+                        <p class="text-muted mb-0 mt-2">Rota bulunamadı. Üstteki uyarıya bakın.</p>
+                    }
+                }
+            </div>
+
+            @if (Model.Locations.Count > 0)
+            {
+                <div class="dash-card mb-4">
+                    <div class="dash-card-head">
+                        <h5 class="mb-0">Hastane krokisi</h5>
+                        <span class="small text-muted">Turuncu çizgi: seçili rota</span>
+                    </div>
+                    <div class="kroki-wrap">@Html.Raw(KrokiSvgBuilder.Build(Model.Locations, Model.Connections, Model.RouteSegments))</div>
+                    <div class="mt-2">
+                        @foreach (var node in CampusMapCatalog.Nodes)
+                        {
+                            <span class="badge bg-light text-dark border me-1 mb-1">@node.Code: @node.Description</span>
+                        }
+                    </div>
+                    <div class="small text-muted mt-2">Kroki ölçeksizdir; mesafeler yaklaşık değerlerdir.</div>
+                </div>
+            }
+
+            <div class="dash-card">
+                <div class="dash-card-head">
+                    <h5 class="mb-0">Konumlar arası mesafeler</h5>
+                    <span class="complexity-badge">Graf kenar ağırlıkları (metre)</span>
+                </div>
+                @if (Model.Connections.Count == 0)
+                {
+                    <p class="text-muted mb-0">Bağlantı tanımlı değil.</p>
+                }
+                else
+                {
+                    <div class="table-responsive">
+                        <table class="table table-sm align-middle mb-0">
+                            <thead>
+                                <tr><th>Başlangıç</th><th>Hedef</th><th>Mesafe</th></tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var c in Model.Connections)
+                                {
+                                    <tr>
+                                        <td>@(c.FromLocation?.Code)</td>
+                                        <td>@(c.ToLocation?.Code)</td>
+                                        <td>@F(c.DistanceMeters) m</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <!-- YÖNETİM (SÜPER KULLANICI) -->
+        @if (isSuperUser)
+        {
+            <div class="tab-pane fade" id="tab-yonetim" role="tabpanel">
+                <div class="dash-card mb-4">
+                    <div class="dash-card-head">
+                        <h5 class="mb-0">Yeni süper kullanıcı ekle</h5>
+                        <span class="complexity-badge">Kayıt formunda süper kullanıcı oluşturulamaz</span>
+                    </div>
+                    <form asp-action="CreateAdmin" method="post" class="row g-2">
+                        <div class="col-md-3"><input type="text" name="fullName" class="form-control" placeholder="Ad soyad" required /></div>
+                        <div class="col-md-3"><input type="text" name="username" class="form-control" placeholder="Kullanıcı adı" required /></div>
+                        <div class="col-md-3"><input type="password" name="password" class="form-control" placeholder="Şifre" required /></div>
+                        <div class="col-md-3"><input type="password" name="confirmPassword" class="form-control" placeholder="Şifre (tekrar)" required /></div>
+                        <div class="col-12 text-end">
+                            <button type="submit" class="btn btn-danger rounded-pill px-4">Yönetici ekle</button>
+                        </div>
+                    </form>
+                    <small class="text-muted d-block mt-2">Şifre en az 8 karakter olmalı; büyük harf, küçük harf, rakam ve özel işaret içermelidir.</small>
+                </div>
+                <div class="row g-4">
+                    <div class="col-lg-6">
+                        <div class="dash-card">
+                            <div class="dash-card-head">
+                                <h5 class="mb-0">Branşlar</h5>
+                                <span class="complexity-badge">Ekle · düzenle · sil</span>
+                            </div>
+                            <form asp-action="AddDepartment" method="post" class="row g-2 mb-3">
+                                <div class="col-md-6">
+                                    <input type="text" name="name" class="form-control" placeholder="Branş adı" required />
+                                </div>
+                                <div class="col-md-4">
+                                    <input type="text" name="locationCode" class="form-control" placeholder="Konum kodu" required />
+                                </div>
+                                <div class="col-md-2">
+                                    <button type="submit" class="btn btn-primary w-100 rounded-pill">Ekle</button>
+                                </div>
+                            </form>
+                            <div class="table-responsive" style="max-height: 320px; overflow-y: auto;">
+                                <table class="table table-sm align-middle">
+                                    <tbody>
+                                        @foreach (var d in Model.Departments)
+                                        {
+                                            <tr>
+                                                <td>
+                                                    <form asp-action="EditDepartment" method="post" class="d-flex flex-wrap gap-1 align-items-center">
+                                                        <input type="hidden" name="departmentId" value="@d.Id" />
+                                                        <input type="text" name="name" value="@d.Name" class="form-control form-control-sm" style="max-width: 150px;" required />
+                                                        <input type="text" name="locationCode" value="@d.LocationCode" class="form-control form-control-sm" style="max-width: 100px;" required />
+                                                        <button type="submit" class="btn btn-sm btn-outline-primary rounded-pill">Kaydet</button>
+                                                    </form>
+                                                </td>
+                                                <td class="text-end">
+                                                    <form asp-action="DeleteDepartment" method="post" class="d-inline">
+                                                        <input type="hidden" name="departmentId" value="@d.Id" />
+                                                        <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill">Sil</button>
+                                                    </form>
+                                                </td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-6">
+                        <div class="dash-card mb-4">
+                            <div class="dash-card-head">
+                                <h5 class="mb-0">Konumlar</h5>
+                            </div>
+                            <form asp-action="AddLocation" method="post" class="row g-2 mb-3">
+                                <div class="col-md-4">
+                                    <input type="text" name="code" class="form-control" placeholder="Kod (örn. GIRIS)" required />
+                                </div>
+                                <div class="col-md-5">
+                                    <input type="text" name="name" class="form-control" placeholder="Konum adı" required />
+                                </div>
+                                <div class="col-md-3">
+                                    <button type="submit" class="btn btn-primary w-100 rounded-pill">Ekle</button>
+                                </div>
+                            </form>
+                            <div class="table-responsive" style="max-height: 180px; overflow-y: auto;">
+                                <table class="table table-sm align-middle">
+                                    <tbody>
+                                        @foreach (var l in Model.Locations)
+                                        {
+                                            <tr>
+                                                <td><strong>@l.Code</strong> — @l.Name</td>
+                                                <td class="text-end">
+                                                    <form asp-action="DeleteLocation" method="post" class="d-inline">
+                                                        <input type="hidden" name="locationId" value="@l.Id" />
+                                                        <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill">Sil</button>
+                                                    </form>
+                                                </td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="dash-card">
+                            <div class="dash-card-head">
+                                <h5 class="mb-0">Bağlantılar (kenarlar)</h5>
+                            </div>
+                            <form asp-action="AddConnection" method="post" class="row g-2 mb-3">
+                                <div class="col-md-4">
+                                    <select name="fromLocationId" class="form-select" required>
+                                        <option value="">Başlangıç...</option>
+                                        @foreach (var l in Model.Locations)
+                                        {
+                                            <option value="@l.Id">@l.Code</option>
+                                        }
+                                    </select>
+                                </div>
+                                <div class="col-md-4">
+                                    <select name="toLocationId" class="form-select" required>
+                                        <option value="">Hedef...</option>
+                                        @foreach (var l in Model.Locations)
+                                        {
+                                            <option value="@l.Id">@l.Code</option>
+                                        }
+                                    </select>
+                                </div>
+                                <div class="col-md-2">
+                                    <input type="number" step="0.1" name="distanceMeters" class="form-control" placeholder="Metre" required />
+                                </div>
+                                <div class="col-md-2">
+                                    <button type="submit" class="btn btn-outline-success w-100 rounded-pill">Bağla</button>
+                                </div>
+                            </form>
+                            <div class="table-responsive" style="max-height: 180px; overflow-y: auto;">
+                                <table class="table table-sm align-middle">
+                                    <tbody>
+                                        @foreach (var c in Model.Connections)
+                                        {
+                                            <tr>
+                                                <td>@(c.FromLocation?.Code) ↔ @(c.ToLocation?.Code) (@c.DistanceMeters m)</td>
+                                                <td class="text-end">
+                                                    <form asp-action="DeleteConnection" method="post" class="d-inline">
+                                                        <input type="hidden" name="connectionId" value="@c.Id" />
+                                                        <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill">Sil</button>
+                                                    </form>
+                                                </td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+
+        <!-- ALGORITMA LABORATUVARI -->
+        <div class="tab-pane fade" id="tab-lab" role="tabpanel">
+            <div class="row g-4">
+                <div class="col-lg-6">
+                    <div class="dash-card algo-card h-100">
+                        <div class="dash-card-head">
+                            <h5 class="mb-0">AVL ağacı (zaman sıralı)</h5>
+                            <span class="complexity-badge">Ekleme, silme, arama: O(log n)</span>
+                        </div>
+                        <p class="small text-muted mb-2">Anahtar: (randevu zamanı, randevu Id). Aynı saatteki farklı randevular ayrı düğümde tutulur.</p>
+                        <p class="mb-0"><strong>@Model.AvlOrderedAppointments.Count</strong> düğüm kronolojik sırada.</p>
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="dash-card algo-card h-100">
+                        <div class="dash-card-head">
+                            <h5 class="mb-0">Birleştirme sıralaması (Merge Sort)</h5>
+                            <span class="complexity-badge">O(n log n)</span>
+                        </div>
+                        @if (Model.MergeSortedAppointments.Count == 0)
+                        {
+                            <p class="text-muted mb-0">Kayıt yok.</p>
+                        }
+                        else
+                        {
+                            <ol class="small mb-0 ps-3">
+                                @foreach (var a in Model.MergeSortedAppointments.Take(8))
+                                {
+                                    <li>@a.AppointmentDateTime.ToString("dd.MM HH:mm") · @(a.Department?.Name ?? "-")</li>
+                                }
+                            </ol>
+                        }
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="dash-card algo-card h-100">
+                        <div class="dash-card-head">
+                            <h5 class="mb-0">Yığın sıralaması (Heap Sort, Id)</h5>
+                            <span class="complexity-badge">O(n log n), yerinde</span>
+                        </div>
+                        @if (Model.HeapSortedAppointments.Count == 0)
+                        {
+                            <p class="text-muted mb-0">Kayıt yok.</p>
+                        }
+                        else
+                        {
+                            <p class="small mb-0">@string.Join(" → ", Model.HeapSortedAppointments.Select(x => "#" + x.Id))</p>
+                        }
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="dash-card algo-card h-100">
+                        <div class="dash-card-head">
+                            <h5 class="mb-0">İkili arama (Binary Search)</h5>
+                            <span class="complexity-badge">O(log n)</span>
+                        </div>
+                        <form asp-action="SearchAppointmentByDate" method="post" class="row g-2 mb-2">
+                            <div class="col-md-8">
+                                <input type="datetime-local" name="searchDateTime" value="@(Model.SearchDateTime?.ToString("yyyy-MM-ddTHH:mm"))" class="form-control" required />
+                            </div>
+                            <div class="col-md-4">
+                                <button type="submit" class="btn btn-info w-100 rounded-pill">Ara</button>
+                            </div>
+                        </form>
+                        @if (Model.BinarySearchIndex.HasValue)
+                        {
+                            if (Model.BinarySearchIndex.Value >= 0 && Model.BinarySearchFoundAppointment != null)
+                            {
+                                <div class="alert alert-success mb-0">
+                                    Bulundu. Sıralı listedeki indeks: <strong>@Model.BinarySearchIndex.Value</strong> —
+                                    @(Model.BinarySearchFoundAppointment.Department?.Name) /
+                                    @(Model.BinarySearchFoundAppointment.Doctor?.User?.FullName)
+                                    (@Model.BinarySearchFoundAppointment.AppointmentDateTime.ToString("g"))
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="alert alert-secondary mb-0">Bu tarih ve saatte yetkiniz dahilinde randevu bulunamadı.</div>
+                            }
+                        }
+                    </div>
+                </div>
+
+                @if (isSuperUser)
+                {
+                    <div class="col-lg-6">
+                        <div class="dash-card algo-card h-100">
+                            <div class="dash-card-head">
+                                <h5 class="mb-0">İşlem yığını (LIFO)</h5>
+                                <form asp-action="UndoOperation" method="post" class="m-0">
+                                    <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill">Son işlemi geri al (Pop)</button>
+                                </form>
+                            </div>
+                            @if (Model.LifoStackLogs.Count == 0)
+                            {
+                                <p class="text-muted mb-0">Henüz yığında işlem kaydı yok.</p>
+                            }
+                            else
+                            {
+                                <ul class="list-group list-group-flush small">
+                                    @foreach (var log in Model.LifoStackLogs)
+                                    {
+                                        <li class="list-group-item px-0 py-1">
+                                            <strong>[@log.ActionType]</strong> @log.Description
+                                            <span class="text-muted">(@log.Timestamp.ToString("T"))</span>
+                                        </li>
+                                    }
+                                </ul>
+                            }
+                        </div>
+                    </div>
+                }
+
+                <div class="col-12">
+                    <div class="dash-card">
+                        <div class="dash-card-head">
+                            <h5 class="mb-0">Algoritma doğrulama testleri</h5>
+                            <span class="complexity-badge">@Model.SelfTestResults.Count(t => t.Passed) / @Model.SelfTestResults.Count geçti</span>
+                        </div>
+                        <ul class="list-unstyled mb-0">
+                            @foreach (var t in Model.SelfTestResults)
+                            {
+                                <li class="d-flex justify-content-between align-items-start gap-3 py-2 border-bottom">
+                                    <div>
+                                        <strong>@t.Name</strong>
+                                        <div class="small text-muted">@t.Detail</div>
+                                    </div>
+                                    <span class="badge @(t.Passed ? "bg-success" : "bg-danger") flex-shrink-0">@(t.Passed ? "Geçti" : "Hata")</span>
+                                </li>
+                            }
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-12">
+                    <div class="dash-card">
+                        <div class="dash-card-head">
+                            <h5 class="mb-0">Bu panelde kullanılan veri yapıları</h5>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table table-sm align-middle mb-0">
+                                <thead>
+                                    <tr>
+                                        <th>Veri yapısı / algoritma</th>
+                                        <th>Panelde kullanıldığı yer</th>
+                                        <th>Karmaşıklık</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td>AVL ağacı</td><td>Randevuların zaman sıralı listesi, sıradaki randevu, zaman çizelgesi</td><td>O(log n) ekleme ve arama</td></tr>
+                                    <tr><td>Birleştirme ve yığın sıralaması</td><td>Randevu listelerinin sıralanması</td><td>O(n log n)</td></tr>
+                                    <tr><td>İkili arama</td><td>Tarihe göre randevu arama</td><td>O(log n)</td></tr>
+                                    <tr><td>Hash tablosu (HashSet)</td><td>En erken boş saatin bulunması</td><td>O(1) çakışma kontrolü</td></tr>
+                                    <tr><td>Önek ağacı (Trie)</td><td>Doktor adı ve branşa göre öneri</td><td>O(m + k)</td></tr>
+                                    <tr><td>Kuyruk (FIFO)</td><td>Bekleme listesi ve sıra takibi</td><td>O(1) ekleme ve çıkarma</td></tr>
+                                    <tr><td>Yığın (LIFO)</td><td>İşlem geçmişi ve geri alma</td><td>O(1) ekleme ve çıkarma</td></tr>
+                                    <tr><td>Öncelik kuyruğu (ikili yığın)</td><td>En yoğun branşların sıralanması</td><td>O(n log n)</td></tr>
+                                    <tr><td>Graf ve Dijkstra</td><td>Hastane içi en kısa yol</td><td>O((V + E) log V)</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    const deptSelect = document.getElementById('bookDeptSelect');
+    const doctorSelect = document.getElementById('bookDoctorSelect');
+    const bookDateInput = document.getElementById('bookDateInput');
+    const bookTimeSelect = document.getElementById('bookTimeSelect');
+    const doctorSearch = document.getElementById('doctorSearch');
+    const suggestBox = document.getElementById('doctorSuggestions');
+    const allDoctorOptions = doctorSelect ? Array.from(doctorSelect.options) : [];
+
+    function selectDoctor(doctorId) {
+        const opt = allDoctorOptions.find(o => o.value === String(doctorId));
+        if (!opt || !deptSelect || !doctorSelect) return;
+        deptSelect.value = opt.getAttribute('data-dept');
+        deptSelect.dispatchEvent(new Event('change'));
+        doctorSelect.value = String(doctorId);
+        if (suggestBox) suggestBox.innerHTML = '';
+    }
+
+    if (deptSelect && doctorSelect) {
+        deptSelect.addEventListener('change', function () {
+            const selectedDept = this.value;
+            doctorSelect.innerHTML = '';
+            const defaultOpt = document.createElement('option');
+            defaultOpt.value = '';
+            defaultOpt.textContent = selectedDept ? 'Doktor seçin...' : 'Önce branş seçin...';
+            doctorSelect.appendChild(defaultOpt);
+            allDoctorOptions.forEach(function (opt) {
+                if (opt.value && opt.getAttribute('data-dept') === selectedDept) {
+                    doctorSelect.appendChild(opt.cloneNode(true));
+                }
+            });
+        });
+    }
+
+    if (bookDateInput) {
+        bookDateInput.addEventListener('change', function () {
+            document.getElementById('dateError').classList.add('d-none');
+            if (!this.value) return;
+            const parts = this.value.split('-');
+            const day = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2])).getDay();
+            if (day === 0 || day === 6) {
+                document.getElementById('dateError').textContent = 'Yalnızca hafta içi günlere (Pazartesi–Cuma) randevu alabilirsiniz.';
+                document.getElementById('dateError').classList.remove('d-none');
+                this.value = '';
+                return;
+            }
+        });
+    }
+
+    let suggestTimer = null;
+    if (doctorSearch && suggestBox) {
+        doctorSearch.addEventListener('input', function () {
+            clearTimeout(suggestTimer);
+            const q = this.value.trim();
+            if (!q) {
+                suggestBox.innerHTML = '';
+                return;
+            }
+            suggestTimer = setTimeout(function () {
+                fetch('/Dashboard/DoctorSuggestions?q=' + encodeURIComponent(q), { headers: { 'Accept': 'application/json' } })
+                    .then(function (r) { return r.json(); })
+                    .then(function (items) {
+                        suggestBox.innerHTML = '';
+                        items.forEach(function (item) {
+                            const id = item.id ?? item.Id;
+                            const name = item.name ?? item.Name;
+                            const dept = item.dept ?? item.Dept;
+                            const room = item.room ?? item.Room;
+                            const btn = document.createElement('button');
+                            btn.type = 'button';
+                            btn.className = 'suggest-item';
+                            const nameEl = document.createElement('strong');
+                            nameEl.textContent = name;
+                            const infoEl = document.createElement('span');
+                            infoEl.textContent = dept + (room ? ' · ' + room : '');
+                            btn.appendChild(nameEl);
+                            btn.appendChild(infoEl);
+                            btn.addEventListener('click', function () { selectDoctor(id); });
+                            suggestBox.appendChild(btn);
+                        });
+                    });
+            }, 200);
+        });
+    }
+
+    document.querySelectorAll('.slot-pick').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+            selectDoctor(this.dataset.doctor);
+            if (bookDateInput) bookDateInput.value = this.dataset.date;
+            if (bookTimeSelect) bookTimeSelect.value = this.dataset.time;
+            const tabBtn = document.querySelector('[data-bs-target="#tab-randevu" aria-controls="tab-randevu"]');
+            if (tabBtn) bootstrap.Tab.getOrCreateInstance(tabBtn).show();
+        });
+    });
+
+    // Sekme kalıcılığı: rota gibi bir işlemden sonra aynı sekmede kalınır.
+    // Bootstrap betiği sayfanın sonunda yüklendiği için işlem DOMContentLoaded olayında yapılır.
+    document.addEventListener('DOMContentLoaded', function () {
+        function activateDashTab(id) {
+            const btn = document.querySelector('[data-bs-target="#' + id + '"]');
+            if (btn && window.bootstrap) bootstrap.Tab.getOrCreateInstance(btn).show();
+        }
+        const wantedTab = window.location.hash ? window.location.hash.substring(1) : sessionStorage.getItem('dashTab');
+        if (wantedTab) activateDashTab(wantedTab);
+        document.querySelectorAll('[data-bs-toggle="pill"]').forEach(function (btn) {
+            btn.addEventListener('shown.bs.tab', function () {
+                sessionStorage.setItem('dashTab', this.getAttribute('data-bs-target').substring(1));
+            });
+        });
+    });
+</script>

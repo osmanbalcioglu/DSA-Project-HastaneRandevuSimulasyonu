@@ -1,0 +1,55 @@
+@{ ViewData["BodyClass"] = "randevu-arka"; }
+@{ ViewData["Title"] = "Giriş Yap"; }
+
+<div class="container py-5" style="max-width: 480px;">
+    <div class="card auth-card">
+        <div class="auth-head">
+            <h4>Hoş geldiniz</h4>
+            <p>Hastane randevu sistemine giriş yapın.</p>
+        </div>
+        <div class="auth-body">
+            @if (ViewBag.Message != null)
+            {
+                <div class="alert alert-success rounded-4">@ViewBag.Message</div>
+            }
+            @if (ViewBag.Error != null)
+            {
+                <div class="alert alert-danger rounded-4">@ViewBag.Error</div>
+            }
+
+            <form asp-action="Login" method="post" class="row g-3">
+                <div class="col-12">
+                    <label class="form-label fw-semibold">Kullanıcı adı</label>
+                    <input type="text" name="username" class="form-control" autocomplete="username" required />
+                </div>
+                <div class="col-12">
+                    <label class="form-label fw-semibold">Şifre</label>
+                    <div class="input-group">
+                        <input type="password" name="password" id="loginPass" class="form-control" autocomplete="current-password" required />
+                        <button class="btn btn-outline-secondary" type="button" data-toggle-pass="loginPass">Göster</button>
+                    </div>
+                </div>
+                <div class="col-12">
+                    <button type="submit" class="btn btn-primary w-100">Giriş yap</button>
+                </div>
+            </form>
+
+            <hr class="my-4" />
+            <div class="text-center">
+                <span>Hesabınız yok mu?</span>
+                <a asp-action="Register" class="fw-semibold">Üye ol</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.querySelectorAll('[data-toggle-pass]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            const input = document.getElementById(this.getAttribute('data-toggle-pass'));
+            const show = input.type === 'password';
+            input.type = show ? 'text' : 'password';
+            this.textContent = show ? 'Gizle' : 'Göster';
+        });
+    });
+</script>

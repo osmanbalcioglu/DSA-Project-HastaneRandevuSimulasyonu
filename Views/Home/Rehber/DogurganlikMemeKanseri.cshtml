@@ -1,0 +1,47 @@
+@{
+    ViewData["Title"] = "Doğurganlık ve Meme Kanseri İlişkisi";
+    int okumaDakika = 2;
+}
+
+<div class="container py-4" style="max-width: 1140px;">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+        <a asp-controller="Home" asp-action="SaglikRehberi" class="btn btn-outline-secondary btn-sm">← Sağlık Rehberi'ne Dön</a>
+        <span class="badge bg-primary px-3 py-2">Sağlık Rehberi • Kadın Sağlığı</span>
+    </div>
+
+    <div class="rounded-4 overflow-hidden shadow-sm mb-4">
+        <img src="/images/saglik-rehberi/dogurganlik-meme-kanseri.jpg" alt="" class="w-100 d-block" style="aspect-ratio: 16 / 9; object-fit: cover;" />
+    </div>
+
+    <article class="bg-white rounded-4 shadow-sm p-4 p-md-5">
+        <div class="d-flex align-items-center gap-2 text-muted small mb-2">
+            <img src="/images/kurumsal/saat.svg" alt="" width="18" height="18" />
+            <span>@okumaDakika dk okuma</span>
+        </div>
+        <h1 class="fw-bold h2 mb-3">Doğurganlık ve Meme Kanseri İlişkisi</h1>
+        <p class="lead text-secondary">Üreme öyküsü meme kanseri riskini etkileyen faktörlerden biridir. Ancak risk; yaş, genetik yatkınlık, aile öyküsü ve yaşam tarzıyla birlikte değerlendirilir.</p>
+        <hr class="my-4" />
+        <div class="rehber-metin">
+            <p>Doğurganlık ve üreme öyküsü, meme kanseri riskini etkileyebilen faktörler arasındadır. İlk gebelik yaşı, doğum yapma durumu, emzirme süresi ve yaşam boyu östrojen ve progesterona maruz kalma süresi bu riskle ilişkilendirilmektedir. Ancak hiçbiri tek başına meme kanserine neden olmaz; risk birçok etkenin birlikte değerlendirilmesiyle belirlenir.</p>
+            <h3>Gebelik ve emzirme</h3>
+            <p>Erken yaşta gerçekleşen ilk tam süreli gebeliğin ilerleyen yıllarda riski azalttığı gösterilmiştir. Emzirme süresi arttıkça riskteki azalma da artmaktadır. Ancak emzirme meme kanserine karşı kesin bir koruma sağlamaz; emziren veya daha önce emzirmiş kadınlar da yaşlarına uygun meme kontrollerini yaptırmalıdır.</p>
+            <p>İlk doğumun ileri yaşlarda olması veya hiç tam süreli gebelik yaşanmamış olması, özellikle hormon reseptörü pozitif meme kanseri açısından daha yüksek riskle ilişkilendirilebilir. Bu, tek başına kanser gelişeceği anlamına gelmez.</p>
+            <h3>Doğurganlık tedavileri riski artırır mı?</h3>
+            <p>Tüp bebek ve diğer yardımcı üreme yöntemleri, mevcut kanıtların büyük bölümüne göre meme kanseri riskinde belirgin bir artışa yol açmamaktadır. Ancak infertilitenin nedeni, yaş ve genetik özellikler sonuçları etkileyebilir. Meme kanseri riski taşıyan kadınların gebelik planı veya doğurganlık tedavisi öncesinde uzmanla değerlendirme yapmaları uygundur.</p>
+            <h3>Meme kanseri tedavisi ve doğurganlık</h3>
+            <p>Bazı kemoterapi ilaçları yumurtalık fonksiyonlarını etkileyebilir. Çocuk sahibi olmak isteyen hastalarda tedaviye başlamadan önce yumurta veya embriyo dondurma gibi fertilite koruma seçenekleri değerlendirilebilir. Tedavi sonrası gebelik mümkün olabilir; zamanlama kanserin türüne, uygulanan tedavilere ve hormon tedavisi gerekip gerekmediğine göre belirlenir.</p>
+            <h3>Kişisel risk nasıl değerlendirilir?</h3>
+            <ul>
+                <li>Yaş, ilk adet ve menopoz yaşı</li>
+                <li>İlk gebelik yaşı, doğum ve emzirme öyküsü</li>
+                <li>Ailede meme veya yumurtalık kanseri</li>
+                <li>BRCA1 ve BRCA2 gibi genetik riskler</li>
+                <li>Daha önce geçirilmiş meme hastalıkları</li>
+                <li>Kilo, fiziksel aktivite ve alkol kullanımı</li>
+                <li>Kullanılan hormonal tedaviler</li>
+            </ul>
+            <p>Gebelikte meme dokusunda doğal büyüme ve hassasiyet görülebilir. Ancak yeni bir kitle, cilt veya meme ucu değişikliği fark edilirse mutlaka doktora başvurulmalıdır. Gebelikte de meme kanseri tanısı konabilir ve uygun tedavi seçenekleri vardır.</p>
+        </div>
+        <p class="small text-muted border-top pt-3 mt-4 mb-0">Bu içerik bilgilendirme amaçlıdır; tanı ve tedavi için mutlaka bir hekime başvurunuz.</p>
+    </article>
+</div>

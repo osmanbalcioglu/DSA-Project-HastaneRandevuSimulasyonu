@@ -1,0 +1,12 @@
+@model HastaneRandevuSimulasyonu.Models.MedicalUnit
+
+<a asp-controller="Home" asp-action="Bolum" asp-route-slug="@Model.Slug"
+   class="card h-100 border-0 shadow-sm birim-kart text-decoration-none text-dark">
+    <div class="card-body">
+        <div class="birim-ikon mb-3">
+            <img src="/images/bolumler/@(Model.Slug).svg" alt="" width="32" height="32" />
+        </div>
+        <h5 class="fw-bold fs-6 mb-1 unit-name">@Model.Name</h5>
+        <p class="text-muted small mb-0 unit-summary">@Model.Tagline</p>
+    </div>
+</a>

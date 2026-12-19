@@ -1,0 +1,45 @@
+@{
+    ViewData["Title"] = "Tekrarlayan Ağız İçi Yaralar Romatizmanın Habercisi mi?";
+    int okumaDakika = 2;
+}
+
+<div class="container py-4" style="max-width: 1140px;">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+        <a asp-controller="Home" asp-action="SaglikRehberi" class="btn btn-outline-secondary btn-sm">← Sağlık Rehberi'ne Dön</a>
+        <span class="badge bg-primary px-3 py-2">Sağlık Rehberi • Hastalık ve Belirtiler</span>
+    </div>
+
+    <div class="rounded-4 overflow-hidden shadow-sm mb-4">
+        <img src="/images/saglik-rehberi/tekrarlayan-agiz-yaralari.jpg" alt="" class="w-100 d-block" style="aspect-ratio: 16 / 9; object-fit: cover;" />
+    </div>
+
+    <article class="bg-white rounded-4 shadow-sm p-4 p-md-5">
+        <div class="d-flex align-items-center gap-2 text-muted small mb-2">
+            <img src="/images/kurumsal/saat.svg" alt="" width="18" height="18" />
+            <span>@okumaDakika dk okuma</span>
+        </div>
+        <h1 class="fw-bold h2 mb-3">Tekrarlayan Ağız İçi Yaralar Romatizmanın Habercisi mi?</h1>
+        <p class="lead text-secondary">Tekrarlayan ağız yaraları çoğu zaman basit nedenlerle oluşur; ancak bazen iltihaplı romatizmal hastalıkların habercisi olabilir.</p>
+        <hr class="my-4" />
+        <div class="rehber-metin">
+            <p>Ağız içi yaraları (oral aftlar), dudak ve yanakların iç kısmında, dilde ve damakta görülen; genellikle yuvarlak, sınırları belirgin, etrafı kızarık ve üzeri beyaz-sarı bir tabakayla kaplı yaralardır. Sıcak veya asitli bir yiyecek yendiğinde ani bir sızıyla kendini gösterirler. Çoğu 1–2 hafta içinde iz bırakmadan iyileşir.</p>
+            <h3>Sık görülen nedenler</h3>
+            <ul>
+                <li>Sert veya sıcak yiyeceklere bağlı travma</li>
+                <li>Bazı ilaçların kullanımı</li>
+                <li>Vitamin ve mineral eksiklikleri</li>
+                <li>Stres</li>
+                <li>Bazı enfeksiyonlar</li>
+            </ul>
+            <h3>Ne zaman dikkat etmeli?</h3>
+            <p>Yaralar sık tekrarlıyorsa; eklem ağrısı, göz kızarıklığı, cilt yaraları ya da genital bölgede yara gibi eşlik eden belirtiler varsa bir hekime başvurulmalıdır. Ağız yaraları, eklemler ve iç organları etkileyebilen iltihaplı romatizmal hastalıkların başlangıcında veya seyrinde de görülebilir.</p>
+            <h3>Behçet hastalığı</h3>
+            <p>Ülkemizde sık görülen Behçet hastalığında tekrarlayan ağız yaraları önemli bir bulgudur. Hastalık; genital bölgede ülser, damar tıkanıklığı, göz iltihabı (üveit) ve bacak veya gövdede sivilce benzeri yaralarla da seyredebilir. Erken tanı, tedavi başarısını ve ciddi komplikasyonların önlenmesini destekler.</p>
+            <h3>Diğer romatizmal hastalıklar</h3>
+            <p>Sistemik lupus eritematozus, Sjögren sendromu, vaskülit grubundaki Wegener hastalığı ve omurga iltihabına yol açan spondiloartropatiler de ağız yaralarına yol açabilen hastalıklar arasındadır.</p>
+            <h3>Genetik yatkınlık</h3>
+            <p>Ağız yaraları toplumda yaklaşık yüzde 20 oranında görülebilir ve aynı ailede daha sık rastlanır. Ailede benzer şikâyet varsa bu bilgi hekiminizle paylaşılmalıdır.</p>
+        </div>
+        <p class="small text-muted border-top pt-3 mt-4 mb-0">Bu içerik bilgilendirme amaçlıdır; tanı ve tedavi için mutlaka bir hekime başvurunuz.</p>
+    </article>
+</div>

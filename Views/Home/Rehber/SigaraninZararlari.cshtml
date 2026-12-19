@@ -1,0 +1,72 @@
+@{
+    ViewData["Title"] = "Sigaranın Zararları Nelerdir?";
+    int okumaDakika = 3;
+}
+
+<div class="container py-4" style="max-width: 1140px;">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+        <a asp-controller="Home" asp-action="SaglikRehberi" class="btn btn-outline-secondary btn-sm">← Sağlık Rehberi'ne Dön</a>
+        <span class="badge bg-primary px-3 py-2">Sağlık Rehberi • Sağlık ve Bağımlılık</span>
+    </div>
+
+    <div class="rounded-4 overflow-hidden shadow-sm mb-4">
+        <img src="/images/saglik-rehberi/sigaranin-zararlari.jpg" alt="" class="w-100 d-block" style="aspect-ratio: 16 / 9; object-fit: cover;" />
+    </div>
+
+    <article class="bg-white rounded-4 shadow-sm p-4 p-md-5">
+        <div class="d-flex align-items-center gap-2 text-muted small mb-2">
+            <img src="/images/kurumsal/saat.svg" alt="" width="18" height="18" />
+            <span>@okumaDakika dk okuma</span>
+        </div>
+        <h1 class="fw-bold h2 mb-3">Sigaranın Zararları Nelerdir?</h1>
+        <p class="lead text-secondary">Sigara akciğerden kalbe, damarlardan cilde kadar vücudun neredeyse her sistemini etkiler. Bırakmak her yaşta fayda sağlar.</p>
+        <hr class="my-4" />
+        <div class="rehber-metin">
+            <p>Sigara dumanında 7.000’den fazla kimyasal madde bulunur ve bunların en az 70’inin kansere yol açtığı bilinmektedir. Dumanla vücuda giren maddeler akciğerlerden kana geçerek tüm dokulara taşınır. Dünya Sağlık Örgütü’ne göre tütün kullanımı her yıl dünya genelinde 7 milyondan fazla kişinin ölümüne neden olmaktadır.</p>
+            <h3>Ana bileşenler</h3>
+            <ul>
+                <li>Nikotin: Bağımlılık yapar, kalp hızını ve tansiyonu artırır, damarları daraltır.</li>
+                <li>Katran: Akciğerlerde birikerek solunum yollarının temizlenme mekanizmasını bozar.</li>
+                <li>Karbonmonoksit: Kanın oksijen taşıma kapasitesini düşürür.</li>
+                <li>Benzen, formaldehit, arsenik ve ağır metaller: Hücre hasarına yol açar.</li>
+            </ul>
+            <h3>Vücuda etkileri</h3>
+            <ul>
+                <li>Akciğer: KOAH, akciğer kanseri, astım kontrolünde güçlük ve sık solunum yolu enfeksiyonları</li>
+                <li>Kalp ve damarlar: Kalp krizi, inme, yüksek tansiyon, bacak damarlarında daralma ve aort anevrizması</li>
+                <li>Kanser: Akciğer, gırtlak, ağız, yemek borusu, mide, pankreas, karaciğer, böbrek, mesane, rahim ağzı ve bazı lösemi türleri</li>
+                <li>Ağız ve diş: Diş eti hastalıkları, diş kaybı, ağız kokusu ve ağız yarasının iyileşmesinde gecikme</li>
+                <li>Cilt: Erken kırışıklık, matlaşma ve yara iyileşmesinde gecikme</li>
+                <li>Üreme sağlığı: Doğurganlıkta azalma, erken menopoz, sperm kalitesinde düşüş; gebelikte düşük, erken doğum ve düşük doğum ağırlığı riski</li>
+                <li>Diğer: Tip 2 diyabet, osteoporoz, katarakt, bağışıklık zayıflığı, mide ve bağırsak ülseri ile reflü</li>
+            </ul>
+            <h3>Pasif içicilik</h3>
+            <p>Sigara dumanına maruz kalmanın güvenli bir düzeyi yoktur. Çocuklarda astım, bronşit, zatürre ve orta kulak enfeksiyonu riski artar; bebeklerde ani bebek ölümü riski yükselir. Pencere açmak veya havalandırma dumanın zararlarını ortadan kaldırmaz. Evde ve araçta hiç sigara içilmemesi en etkili korunma yoludur.</p>
+            <h3>Elektronik sigara ve ısıtılmış tütün ürünleri</h3>
+            <p>Bu ürünler de nikotin içerir, bağımlılık yapar ve solunan buharda zararlı kimyasallar bulunabilir. Dünya Sağlık Örgütü, tütün ve nikotin ürünlerinin hiçbir biçiminin güvenli olmadığını vurgulamaktadır.</p>
+            <h3>Hangi belirtilerde hekime başvurulmalı?</h3>
+            <p>Geçmeyen öksürük, sabahları artan balgam, merdiven çıkarken nefes darlığı, hırıltılı solunum, sık solunum yolu enfeksiyonu, ses kısıklığı, tat ve koku kaybı, çabuk yorulma ve kanlı balgam gibi belirtilerde zaman kaybetmeden başvurulmalıdır. Göğüste baskı veya ağrı, yüzde kayma ya da konuşma bozukluğu varsa 112 aranmalıdır.</p>
+            <h3>Bırakınca vücutta neler değişir?</h3>
+            <ul>
+                <li>20 dakika: Kalp hızı ve kan basıncı düşmeye başlar.</li>
+                <li>12 saat: Kandaki karbonmonoksit düzeyi normale döner.</li>
+                <li>2–12 hafta: Dolaşım ve akciğer fonksiyonları iyileşir.</li>
+                <li>1–9 ay: Öksürük ve nefes darlığı azalır.</li>
+                <li>1 yıl: Koroner kalp hastalığı riski yaklaşık yarıya iner.</li>
+                <li>10 yıl: Akciğer kanseri riski yaklaşık yarı yarıya azalır.</li>
+                <li>15 yıl: Koroner kalp hastalığı riski, hiç sigara içmemiş birinin düzeyine yaklaşır.</li>
+            </ul>
+            <h3>Bırakmak için neler yapılabilir?</h3>
+            <ul>
+                <li>Önümüzdeki iki hafta içinde bir bırakma tarihi belirleyin ve çevrenize haber verin.</li>
+                <li>Sigara isteğini artıran durumları (kahve, alkol, stres, yemek sonrası) tanıyın.</li>
+                <li>Evde, arabada ve iş yerinde sigara ve çakmak bulundurmayın.</li>
+                <li>Kısa yürüyüşler yaparak stresi ve sigara isteğini azaltın.</li>
+                <li>Sigara bırakma polikliniklerinden hekim desteği alın.</li>
+                <li>Sağlık Bakanlığı’nın ücretsiz Sigara Bırakma Danışma Hattı ALO 171’i arayın.</li>
+            </ul>
+            <p>Nikotin yerine koyma tedavileri ve bırakmaya yardımcı ilaçlar yalnızca hekim değerlendirmesiyle ve kişiye uygun şekilde kullanılmalıdır. Nargile de tütün içerir; sigaradan daha az zararlı değildir.</p>
+        </div>
+        <p class="small text-muted border-top pt-3 mt-4 mb-0">Bu içerik bilgilendirme amaçlıdır; tanı ve tedavi için mutlaka bir hekime başvurunuz.</p>
+    </article>
+</div>

@@ -1,0 +1,31 @@
+@model HastaneRandevuSimulasyonu.Models.BannerModel
+<div class="banner-kapak@(Model.FotoSagda ? " banner-kapak-buyuk" : "") rounded-4 shadow-sm">
+    <img src="@Model.Gorsel" alt="" class="banner-gorsel@(Model.FotoSagda ? " banner-gorsel-sag" : "")" />
+    <div class="banner-ortu@(Model.FotoSagda ? " banner-ortu-foto" : "")">
+        <div class="banner-icerik">
+            @if (!string.IsNullOrEmpty(Model.Etiket))
+            {
+                <span class="banner-etiket">@Model.Etiket</span>
+            }
+            <h1 class="banner-baslik">@Model.Baslik</h1>
+            <p class="banner-alt">@Model.AltBaslik</p>
+            <div class="d-flex flex-wrap gap-2">
+                <a href="@Model.BirincilUrl" class="btn btn-light px-4 fw-semibold shadow-sm">@Model.BirincilMetin</a>
+                @if (!string.IsNullOrEmpty(Model.IkincilMetin) && !string.IsNullOrEmpty(Model.IkincilUrl))
+                {
+                    <a href="@Model.IkincilUrl" class="btn btn-outline-light px-4 fw-semibold">@Model.IkincilMetin</a>
+                }
+                @if (!string.IsNullOrEmpty(Model.UcuncuMetin) && !string.IsNullOrEmpty(Model.UcuncuUrl))
+                {
+                    <a href="@Model.UcuncuUrl" class="btn btn-outline-light px-4 fw-semibold">@Model.UcuncuMetin</a>
+                }
+            </div>
+        </div>
+        @if (Model.FotoSagda)
+        {
+            <svg class="banner-ritim" viewBox="0 0 600 60" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M0 30H170L190 8L215 52L238 30H600" fill="none" stroke="#FF6B1A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+        }
+    </div>
+</div>

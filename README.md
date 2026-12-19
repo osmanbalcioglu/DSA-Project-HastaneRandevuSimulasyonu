@@ -104,7 +104,6 @@ Uygulamadaki Algoritma laboratuvarı sekmesi aşağıdaki 8 testi çalıştırı
 
 * Kaynak kod (GitHub): https://github.com/osmanbalcioglu/DSA-Project-HastaneRandevuSimulasyonu
 * Medium makalesi: https://medium.com/@osmanbalcioglu/bir-hastane-randevu-sisteminin-%C3%BCr%C3%BCn-analizi-6b69c15bb604
-* Tanıtım videosu (YouTube): 
 
 ## Lisans
 
